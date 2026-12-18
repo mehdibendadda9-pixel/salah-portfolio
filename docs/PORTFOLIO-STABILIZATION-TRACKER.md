@@ -98,3 +98,5 @@ Goal: improve the selected-work presentation without changing project content, l
 - Deployment intentionally not changed during this correction pass.
 
 - STEP 8 update: V9.1 changed the Work composition to a full-width lead project followed by a unified two-project pair; project titles now link directly to their case studies. Redundant fallback systems remain removed. Latest CSS commit: `51ca704d10824643d322c21807844d9c17f205a3`; latest HTML commit: `a95725133c9cf0d39455378b1d8de4722bb6486e`.
+
+- STEP 8 continuation: Services/About were brought into the same editorial spacing and palette system; obsolete Work override layers `work-caption-enhancement`, `project-visibility-revision-1`, and `project-visibility-revision-2` were removed from `index.html`. This reduced the HTML from ~86.8k to ~77.6k characters and eliminated major CSS cascade conflicts. Latest cleanup commit: `40d9630014dd6817070a4e6c2f7e5a3e1ec4b7b1`; Services/About CSS commit: `310fd6e01002800ef06dc0c9cbd11431fb363f44`.

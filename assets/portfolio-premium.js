@@ -43,3 +43,17 @@ const track=(name,data={})=>{try{if(typeof window.va==="function")window.va("eve
 qsa('a[href*="partner"],a[href*="catalogue"],a[href*="whatsapp"],a[href^="mailto:"]').forEach(a=>a.addEventListener("click",()=>track("portfolio_cta",{target:a.getAttribute("href")})));
 window.PXTrack=track;
 })();
+/* 4D world layer: cursor = camera, scroll = timeline, clicks = interaction */
+if(!reduce){
+ document.documentElement.classList.add("px-depth-active");
+ const world=document.createElement("div");world.className="px-world";world.innerHTML='<div class="px-world-grid"></div><div class="px-world-vignette"></div>';document.body.append(world);
+ const hud=document.createElement("div");hud.className="px-hud";hud.innerHTML='<i></i><span>WORLD <b>04</b></span><span>·</span><span>CAMERA <b id="pxCam">00</b></span>';document.body.append(hud);
+ const cross=document.createElement("div");cross.className="px-crosshair";cross.innerHTML="<span></span>";document.body.append(cross);
+ const scene=document.createElement("div");scene.className="px-scene-index";scene.textContent="DIMENSION / 04";document.body.append(scene);
+ let tx=50,ty=50,cx=50,cy=50,cam=0;
+ addEventListener("pointermove",e=>{tx=e.clientX/innerWidth*100;ty=e.clientY/innerHeight*100}, {passive:true});
+ const tick=()=>{cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;world.style.setProperty("--world-x",cx+"%");world.style.setProperty("--world-y",cy+"%");cam=Math.round((cx-50)*.18);const c=qs("#pxCam");if(c)c.textContent=String(Math.abs(cam)).padStart(2,"0");requestAnimationFrame(tick)};tick();
+ addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,textarea,select"))return;const r=document.createElement("div");r.className="px-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.append(r);setTimeout(()=>r.remove(),750)});
+ addEventListener("scroll",()=>{const d=document.documentElement,max=d.scrollHeight-d.clientHeight;document.body.style.setProperty("--world-scroll",max?scrollY/max:0);document.documentElement.style.setProperty("--timeline",Math.round(max?scrollY/max*100:0)+"%")},{passive:true});
+ qsa(".project,.feature,.service,.collection,.contact,.card").forEach(el=>el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;el.style.setProperty("--ry",(x*3)+"deg")}));
+}

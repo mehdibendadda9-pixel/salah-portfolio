@@ -41,8 +41,16 @@ Status: COMPLETE
 - No production files changed yet.
 
 ### Step 1
-Status: IN PROGRESS
+Status: COMPLETE
 Goal: establish a safe runtime foundation without changing the visual design.
+- Work fallback now checks actual rendered dimensions before declaring Work healthy.
+- Added delegated image-error handling plus a post-load broken-image check.
+- Broken project images are replaced with an accessible visual placeholder instead of leaving an empty/broken media area.
+- Verification: branch remains 3 commits ahead of main, 0 behind; only the tracker and index.html are changed.
+
+### Step 2
+Status: IN PROGRESS
+Goal: make the Work/project rendering pipeline deterministic and resilient before changing the visual system.
 
 ## Do-not-break list
 - Hero WebGL

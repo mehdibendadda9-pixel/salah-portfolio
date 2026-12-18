@@ -21,9 +21,9 @@ const links=qsa("nav a[href^='#'],.navlinks a[href^='#'],header a[href^='#']"),s
 if(links.length&&sections.length&&"IntersectionObserver"in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("px-nav-active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-28% 0px -62%"});sections.forEach(s=>io2.observe(s))}
 
 /* Pointer-driven depth and magnetic CTAs */
-if(!reduce){qsa(".card,.feature,.example,.project,.webcard,.service,.benefit,.demo,.earn,.final,.architecture article,.gallery figure,.room,.metric,.step").forEach(el=>{el.classList.add("px-card-hover");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")})});
+if(!reduce&&matchMedia("(pointer:fine)").matches){qsa(".card,.feature,.example,.project,.webcard,.service,.benefit,.demo,.earn,.final,.architecture article,.gallery figure,.room,.metric,.step").forEach(el=>{el.classList.add("px-card-hover");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")})});
 qsa(".btn,.primary,.submit,button").forEach(el=>{if(el.closest(".cart"))return;el.classList.add("px-magnetic");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="translate("+x*5+"px,"+y*4+"px)"});el.addEventListener("pointerleave",()=>el.style.transform="")});
-qsa(".hero,.story-art").forEach(el=>{el.classList.add("px-parallax");el.addEventListener("pointermove",e=>{if(innerWidth<900)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="scale(1.015) translate("+x*-8+"px,"+y*-6+"px)"});el.addEventListener("pointerleave",()=>el.style.transform="")});
+if(innerWidth>900)qsa(".hero,.story-art").forEach(el=>{el.classList.add("px-parallax");el.addEventListener("pointermove",e=>{if(innerWidth<900)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="scale(1.015) translate("+x*-8+"px,"+y*-6+"px)"});el.addEventListener("pointerleave",()=>el.style.transform="")});
 qsa(".earn,.final,.benefit,.feature").forEach(el=>{el.classList.add("px-tilt");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(900px) rotateX("+(-y*2.2)+"deg) rotateY("+(x*2.8)+"deg) translateY(-2px)"});el.addEventListener("pointerleave",()=>el.style.transform="")})}
 
 /* Case-study chrome: makes project pages feel like designed product experiences */
@@ -91,4 +91,11 @@ document.addEventListener("portfolio:rendered",()=>requestAnimationFrame(enhance
   menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
   addEventListener("keydown",e=>{if(e.key==="Escape")close()});
   addEventListener("resize",()=>{if(innerWidth>760)close()},{passive:true});
+})();
+
+/* v7 performance guard — interaction effects only run where they add value */
+(()=>{
+  const fine=matchMedia("(pointer:fine)").matches;
+  if(!fine)document.documentElement.classList.add("px-touch");
+  if("requestIdleCallback"in window){requestIdleCallback(()=>document.documentElement.classList.add("px-idle-ready"),{timeout:1200})}
 })();

@@ -100,3 +100,15 @@ Goal: improve the selected-work presentation without changing project content, l
 - STEP 8 update: V9.1 changed the Work composition to a full-width lead project followed by a unified two-project pair; project titles now link directly to their case studies. Redundant fallback systems remain removed. Latest CSS commit: `51ca704d10824643d322c21807844d9c17f205a3`; latest HTML commit: `a95725133c9cf0d39455378b1d8de4722bb6486e`.
 
 - STEP 8 continuation: Services/About were brought into the same editorial spacing and palette system; obsolete Work override layers `work-caption-enhancement`, `project-visibility-revision-1`, and `project-visibility-revision-2` were removed from `index.html`. This reduced the HTML from ~86.8k to ~77.6k characters and eliminated major CSS cascade conflicts. Latest cleanup commit: `40d9630014dd6817070a4e6c2f7e5a3e1ec4b7b1`; Services/About CSS commit: `310fd6e01002800ef06dc0c9cbd11431fb363f44`.
+
+
+## STEP 9 — Public-page color harmonization + client catalogue (COMPLETE)
+- Reworked `catalogue.html` into a direct-client service catalogue; removed partner-facing wording and partner-program CTA language.
+- Kept starting prices inside the catalogue, while removing service pricing from the main portfolio page.
+- Changed the main navigation label from “Partners” to “Catalogue”.
+- Replaced the main-page pricing wall with a clean direct-client catalogue entry point.
+- Removed the 5,000 DH / 10,000 DH partner example prices from the main page; the partner commission explanation remains.
+- Added a shared main-page palette treatment for the catalogue and public-facing case-study / partner-program shells without replacing project-specific artwork.
+- Preserved partner portal/dashboard functionality separately.
+- Verification: no DH service prices remain in `index.html`; catalogue contains no partner/commission wording; catalogue links lead to direct client contact; public pages use the shared palette shell.
+- Branch: `work-rebuild-v9`

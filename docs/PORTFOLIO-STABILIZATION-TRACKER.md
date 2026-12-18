@@ -96,3 +96,5 @@ Goal: improve the selected-work presentation without changing project content, l
 - Branch: `work-rebuild-v9`
 - Latest commits: CSS `57b4d362a7951e5f8bd1445a5489c8c4f06dcc8a`; HTML `bd4ca9e049707eb13b96a102ab3a1decf99f83e1`.
 - Deployment intentionally not changed during this correction pass.
+
+- STEP 8 update: V9.1 changed the Work composition to a full-width lead project followed by a unified two-project pair; project titles now link directly to their case studies. Redundant fallback systems remain removed. Latest CSS commit: `51ca704d10824643d322c21807844d9c17f205a3`; latest HTML commit: `a95725133c9cf0d39455378b1d8de4722bb6486e`.

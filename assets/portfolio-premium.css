@@ -42,3 +42,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .px-webcase:hover .webmark{transform:scale(1.035);filter:saturate(1.12)}
 @media(max-width:760px){.px-image-wrap:after,.px-webcase:after{display:none}.px-showcase-frame:before{inset:6px;transform:translate(6px,6px)}}
 @media(prefers-reduced-motion:reduce){.px-showcase-frame:before,.px-image-wrap:after,.px-webcase:after,.px-webcase .webmark{transition:none}}
+
+/* v4 visibility guard — content existence always wins over animation state */
+#work,#work #featured,#work #projects,#work .feature,#work .collection,#work .work-figure,#work .brand-card,#work .webcard{visibility:visible}
+#work #projects[data-render-state="ready"],#work #projects[data-render-state="ready"] .collection,#work #projects[data-render-state="ready"] .work-figure,#work #projects[data-render-state="ready"] .brand-card,#work #projects[data-render-state="ready"] .webcard{opacity:1;transform:none}
+#work .px-reveal{transition:none}
+@media(prefers-reduced-motion:reduce){#work .px-reveal{transition:none;opacity:1;transform:none}}

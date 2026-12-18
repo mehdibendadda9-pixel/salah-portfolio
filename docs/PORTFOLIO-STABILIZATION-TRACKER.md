@@ -49,8 +49,14 @@ Goal: establish a safe runtime foundation without changing the visual design.
 - Verification: branch remains 3 commits ahead of main, 0 behind; only the tracker and index.html are changed.
 
 ### Step 2
-Status: IN PROGRESS
+Status: COMPLETE
 Goal: make the Work/project rendering pipeline deterministic and resilient before changing the visual system.
+- Added an explicit Work render lifecycle: idle → rendering → ready.
+- The primary renderer now marks #projects ready only after all Work/Services/Contact DOM writes complete.
+- The fallback no longer competes with the primary renderer at 120ms; it waits for the render lifecycle, then performs a delayed dimensional health check.
+- Added a render event so the safety check can run immediately after a successful language switch without racing the renderer.
+- Added a one-shot fallback guard so the emergency Work content cannot be injected repeatedly.
+- Verification: the main Work renderer remains the single content source; fallback is now a true failure path rather than a parallel renderer.
 
 ## Do-not-break list
 - Hero WebGL

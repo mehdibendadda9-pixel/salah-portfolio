@@ -1,17 +1,134 @@
-const SHEET_ID='PASTE_GOOGLE_SHEET_ID_HERE';const ADMIN_KEY='CHANGE_THIS_ADMIN_KEY';const EMAIL='salahbouddat7@gmail.com';
+const SHEET_ID='PASTE_GOOGLE_SHEET_ID_HERE';
+const ADMIN_KEY='CHANGE_THIS_ADMIN_KEY';
+const EMAIL='salahbouddat7@gmail.com';
+
 function ss(){return SpreadsheetApp.openById(SHEET_ID)}
 function setup(){const s=ss();[['Partners',['id','name','email','phone','type','experience','status','code','token','createdAt']],['Referrals',['id','partnerId','partnerName','clientName','clientEmail','clientPhone','need','status','amount','commission','createdAt','updatedAt']],['Applications',['id','name','email','phone','type','experience','status','createdAt']]].forEach(([n,h])=>{let sh=s.getSheetByName(n)||s.insertSheet(n);if(sh.getLastRow()===0)sh.appendRow(h)})}
 function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
-function doGet(e){setup();const a=e.parameter.action||'';if(a==='partner')return partner(e.parameter.token);if(a==='admin')return admin(e.parameter.key);return json({ok:true,service:'partner-portal'})}
-function doPost(e){setup();let d={};try{d=JSON.parse(e.postData.contents||'{}')}catch(x){return json({ok:false,error:'Invalid request'})}if(d.action==='apply')return apply(d);if(d.action==='referral')return referral(d);if(d.action==='client-lead')return clientLead(d);if(d.adminKey!==ADMIN_KEY)return json({ok:false,error:'Unauthorized'});if(d.action==='application')return application(d);if(d.action==='referral-status')return referralStatus(d);return json({ok:false,error:'Unknown action'})}
-function id(p){return p+Utilities.getUuid().slice(0,8)}function now(){return new Date().toISOString()}function apply(d){const sh=ss().getSheetByName('Applications');const x=id('app_');sh.appendRow([x,d.name,d.email,d.phone,d.type,d.experience||'','Pending',now()]);MailApp.sendEmail(EMAIL,'New partner application — '+d.name,'New application received.\n\nName: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nType: '+d.type+'\nExperience: '+(d.experience||'')+'\n\nOpen the partner admin dashboard to approve or reject.');return json({ok:true,id:x})}
-function application(d){const sh=ss().getSheetByName('Applications');const v=sh.getDataRange().getValues();for(let i=1;i<v.length;i++)if(v[i][0]===d.id){sh.getRange(i+1,7).setValue(d.status);if(d.status==='Approved'){const partnerId=id('p_'),code='S'+Math.random().toString(36).slice(2,8).toUpperCase(),token=Utilities.getUuid();const p=ss().getSheetByName('Partners');p.appendRow([partnerId,v[i][1],v[i][2],v[i][3],v[i][4],v[i][5],'Approved',code,token,now()]);const url=ScriptApp.getService().getUrl().replace(/\/exec$/,'')+'?';const dashboard=getSite_()+'/partner-dashboard.html?ref='+encodeURIComponent(code)+'&token='+encodeURIComponent(token);MailApp.sendEmail(v[i][2],'Your partner account is approved','Welcome '+v[i][1]+'!\n\nYour personal partner code: '+code+'\nYour dashboard: '+dashboard+'\n\nShare your dashboard referral link with clients. You receive 20% of completed and paid projects attributed to you.');}return json({ok:true})}return json({ok:false,error:'Application not found'})}
-function partner(token){const p=findPartner(token);if(!p)return json({ok:false,error:'Invalid partner token'});const rs=ss().getSheetByName('Referrals').getDataRange().getValues().slice(1).filter(r=>r[1]===p.id);const validated=rs.filter(r=>r[7]==='Worked');return json({ok:true,partner:{name:p.name,code:p.code},stats:{leads:rs.length,validated:validated.length,commission:validated.reduce((a,r)=>a+Number(r[9]||0),0)},referrals:rs.map(r=>({clientName:r[3],need:r[6],status:r[7],commission:Number(r[9]||0)}))})}
-function referral(d){const p=findPartner(d.token);if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid partner'});const sh=ss().getSheetByName('Referrals');sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\nClient: '+d.clientName+'\nEmail: '+(d.clientEmail||'')+'\nPhone: '+(d.clientPhone||'')+'\nNeed: '+d.need);return json({ok:true})}
-function referralStatus(d){const sh=ss().getSheetByName('Referrals'),v=sh.getDataRange().getValues();for(let i=1;i<v.length;i++)if(v[i][0]===d.id){const amount=Number(d.amount||0),comm=d.status==='Worked'?amount*.2:0;sh.getRange(i+1,8,1,5).setValues([[d.status,amount,comm,v[i][10],now()]]);return json({ok:true})}return json({ok:false,error:'Referral not found'})}
-function admin(key){if(key!==ADMIN_KEY)return json({ok:false,error:'Unauthorized'});const a=ss().getSheetByName('Applications').getDataRange().getValues().slice(1).filter(r=>r[6]==='Pending').map(r=>({id:r[0],name:r[1],email:r[2],phone:r[3],type:r[4],experience:r[5]}));const rr=ss().getSheetByName('Referrals').getDataRange().getValues().slice(1).map(r=>({id:r[0],partner:r[2],clientName:r[3],need:r[6],status:r[7],amount:r[8]}));return json({ok:true,applications:a,referrals:rr})}
-
-function clientLead(d){const p=findPartnerByCode(d.ref);if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid referral link'});const sh=ss().getSheetByName('Referrals');sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\nClient: '+d.clientName+'\nEmail: '+(d.clientEmail||'')+'\nPhone: '+(d.clientPhone||'')+'\nNeed: '+d.need);return json({ok:true})}
-function findPartnerByCode(code){const v=ss().getSheetByName('Partners').getDataRange().getValues();for(let i=1;i<v.length;i++)if(v[i][7]===code)return{id:v[i][0],name:v[i][1],email:v[i][2],status:v[i][6],code:v[i][7]};return null}
-function findPartner(token){const v=ss().getSheetByName('Partners').getDataRange().getValues();for(let i=1;i<v.length;i++)if(v[i][8]===token)return{id:v[i][0],name:v[i][1],email:v[i][2],status:v[i][6],code:v[i][7]};return null}
+function now(){return new Date().toISOString()}
+function id(p){return p+Utilities.getUuid().slice(0,8)}
 function getSite_(){return 'https://salah-portfolio-eta.vercel.app'}
+
+function doGet(e){
+  setup();
+  const a=e.parameter.action||'';
+  if(a==='partner')return partner(e.parameter.token);
+  if(a==='admin')return admin(e.parameter.key);
+  return json({ok:true,service:'partner-portal'});
+}
+
+function doPost(e){
+  setup();
+  let d={};
+  try{d=JSON.parse(e.postData.contents||'{}')}catch(x){return json({ok:false,error:'Invalid request'})}
+  if(d.action==='register')return register(d);
+  if(d.action==='login')return login(d);
+  if(d.action==='referral')return referral(d);
+  if(d.action==='client-lead')return clientLead(d);
+  if(d.adminKey!==ADMIN_KEY)return json({ok:false,error:'Unauthorized'});
+  if(d.action==='application')return application(d);
+  if(d.action==='referral-status')return referralStatus(d);
+  return json({ok:false,error:'Unknown action'});
+}
+
+function register(d){
+  if(!d.name||!d.email||!d.phone||!d.type)return json({ok:false,error:'Please complete all required fields.'});
+  const existing=findPartnerByEmail(d.email);
+  if(existing)return json({ok:false,error:'An account already exists for this email. Use Login instead.'});
+
+  const partnerId=id('p_');
+  const code='S'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const token=Utilities.getUuid();
+  const created=now();
+  const p=ss().getSheetByName('Partners');
+  p.appendRow([partnerId,d.name,d.email,d.phone,d.type,'','Approved',code,token,created]);
+
+  const a=ss().getSheetByName('Applications');
+  a.appendRow([id('reg_'),d.name,d.email,d.phone,d.type,'','Registered',created]);
+
+  const dashboard=getSite_()+'/partner-dashboard.html?ref='+encodeURIComponent(code)+'&token='+encodeURIComponent(token);
+  const adminMessage='New partner registration.\\n\\nName: '+d.name+'\\nEmail: '+d.email+'\\nPhone: '+d.phone+'\\nType: '+d.type+'\\nPartner code: '+code+'\\nRegistered: '+created+'\\n\\nDashboard: '+dashboard;
+  MailApp.sendEmail(EMAIL,'New partner registration — '+d.name,adminMessage);
+
+  const welcome='Welcome '+d.name+'!\\n\\nYour partner account is now active.\\n\\nPartner code: '+code+'\\nDashboard: '+dashboard+'\\n\\nShare your referral link from the dashboard. You earn 20% on completed and paid projects attributed to you.\\n\\n— Salah Iddine BOUDDAT';
+  MailApp.sendEmail(d.email,'Your partner account is ready — '+code,welcome);
+
+  return json({ok:true,code:code,dashboard:dashboard});
+}
+
+function login(d){
+  const p=findPartnerByEmailAndCode(d.email,d.code);
+  if(!p)return json({ok:false,error:'Invalid email or partner code.'});
+  const dashboard=getSite_()+'/partner-dashboard.html?ref='+encodeURIComponent(p.code)+'&token='+encodeURIComponent(p.token);
+  return json({ok:true,dashboard:dashboard});
+}
+
+function findPartnerByEmail(email){
+  const v=ss().getSheetByName('Partners').getDataRange().getValues();
+  for(let i=1;i<v.length;i++)if(String(v[i][2]).toLowerCase()===String(email).toLowerCase())return{id:v[i][0],name:v[i][1],email:v[i][2],phone:v[i][3],type:v[i][4],status:v[i][6],code:v[i][7],token:v[i][8]};
+  return null;
+}
+function findPartnerByEmailAndCode(email,code){
+  const p=findPartnerByEmail(email);
+  if(p&&String(p.code).toUpperCase()===String(code).toUpperCase()&&p.status==='Approved')return p;
+  return null;
+}
+function findPartner(token){
+  const v=ss().getSheetByName('Partners').getDataRange().getValues();
+  for(let i=1;i<v.length;i++)if(v[i][8]===token)return{id:v[i][0],name:v[i][1],email:v[i][2],status:v[i][6],code:v[i][7],token:v[i][8]};
+  return null;
+}
+function findPartnerByCode(code){
+  const v=ss().getSheetByName('Partners').getDataRange().getValues();
+  for(let i=1;i<v.length;i++)if(v[i][7]===code)return{id:v[i][0],name:v[i][1],email:v[i][2],status:v[i][6],code:v[i][7],token:v[i][8]};
+  return null;
+}
+
+function partner(token){
+  const p=findPartner(token);
+  if(!p)return json({ok:false,error:'Invalid partner token'});
+  const rs=ss().getSheetByName('Referrals').getDataRange().getValues().slice(1).filter(r=>r[1]===p.id);
+  const validated=rs.filter(r=>r[7]==='Worked');
+  return json({ok:true,partner:{name:p.name,code:p.code},stats:{leads:rs.length,validated:validated.length,commission:validated.reduce((a,r)=>a+Number(r[9]||0),0)},referrals:rs.map(r=>({clientName:r[3],need:r[6],status:r[7],commission:Number(r[9]||0)}))});
+}
+
+function referral(d){
+  const p=findPartner(d.token);
+  if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid partner'});
+  const sh=ss().getSheetByName('Referrals');
+  sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);
+  MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need);
+  return json({ok:true});
+}
+
+function clientLead(d){
+  const p=findPartnerByCode(d.ref);
+  if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid referral link'});
+  const sh=ss().getSheetByName('Referrals');
+  sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);
+  MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need);
+  return json({ok:true});
+}
+
+function referralStatus(d){
+  const sh=ss().getSheetByName('Referrals'),v=sh.getDataRange().getValues();
+  for(let i=1;i<v.length;i++)if(v[i][0]===d.id){
+    const amount=Number(d.amount||0),comm=d.status==='Worked'?amount*.2:0;
+    sh.getRange(i+1,8,1,5).setValues([[d.status,amount,comm,v[i][10],now()]]);
+    return json({ok:true});
+  }
+  return json({ok:false,error:'Referral not found'});
+}
+
+function admin(key){
+  if(key!==ADMIN_KEY)return json({ok:false,error:'Unauthorized'});
+  const a=ss().getSheetByName('Applications').getDataRange().getValues().slice(1).filter(r=>r[6]==='Pending').map(r=>({id:r[0],name:r[1],email:r[2],phone:r[3],type:r[4],experience:r[5]}));
+  const rr=ss().getSheetByName('Referrals').getDataRange().getValues().slice(1).map(r=>({id:r[0],partner:r[2],clientName:r[3],need:r[6],status:r[7],amount:r[8]}));
+  return json({ok:true,applications:a,referrals:rr});
+}
+
+function application(d){
+  const sh=ss().getSheetByName('Applications'),v=sh.getDataRange().getValues();
+  for(let i=1;i<v.length;i++)if(v[i][0]===d.id){sh.getRange(i+1,7).setValue(d.status);return json({ok:true})}
+  return json({ok:false,error:'Application not found'});
+}

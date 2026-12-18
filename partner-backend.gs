@@ -3,7 +3,7 @@ const ADMIN_KEY='CHANGE_THIS_ADMIN_KEY';
 const EMAIL='salahbouddat7@gmail.com';
 
 function ss(){return SpreadsheetApp.openById(SHEET_ID)}
-function setup(){const s=ss();[['Partners',['id','name','email','phone','type','experience','status','code','token','passwordHash','createdAt']],['Referrals',['id','partnerId','partnerName','clientName','clientEmail','clientPhone','need','status','amount','commission','createdAt','updatedAt']],['Applications',['id','name','email','phone','type','experience','status','createdAt']]].forEach(([n,h])=>{let sh=s.getSheetByName(n)||s.insertSheet(n);if(sh.getLastRow()===0){sh.appendRow(h);return}if(n==='Partners'&&sh.getLastColumn()===10&&String(sh.getRange(1,10).getValue())==='createdAt'){sh.insertColumnBefore(10)}const heads=sh.getRange(1,1,1,Math.max(sh.getLastColumn(),h.length)).getValues()[0].map(String);h.forEach((x,i)=>{if(heads[i]!==x)sh.getRange(1,i+1).setValue(x)})})}
+function setup(){const s=ss();[['Partners',['id','name','email','phone','type','experience','status','code','token','passwordHash','createdAt','resetCodeHash','resetExpires']],['Referrals',['id','partnerId','partnerName','clientName','clientEmail','clientPhone','need','status','amount','commission','createdAt','updatedAt']],['Applications',['id','name','email','phone','type','experience','status','createdAt']]].forEach(([n,h])=>{let sh=s.getSheetByName(n)||s.insertSheet(n);if(sh.getLastRow()===0){sh.appendRow(h);return}if(n==='Partners'&&sh.getLastColumn()===10&&String(sh.getRange(1,10).getValue())==='createdAt'){sh.insertColumnBefore(10)}const heads=sh.getRange(1,1,1,Math.max(sh.getLastColumn(),h.length)).getValues()[0].map(String);h.forEach((x,i)=>{if(heads[i]!==x)sh.getRange(1,i+1).setValue(x)})})}
 function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
 function now(){return new Date().toISOString()}
 function id(p){return p+Utilities.getUuid().slice(0,8)}
@@ -27,6 +27,8 @@ function doPost(e){
   try{d=JSON.parse(e.postData.contents||'{}')}catch(x){return json({ok:false,error:'Invalid request'})}
   if(d.action==='register')return register(d);
   if(d.action==='login')return login(d);
+  if(d.action==='request-reset')return requestPasswordReset(d);
+  if(d.action==='reset-password')return resetPassword(d);
   if(d.action==='referral')return referral(d);
   if(d.action==='client-lead')return clientLead(d);
   if(d.adminKey!==ADMIN_KEY)return json({ok:false,error:'Unauthorized'});
@@ -46,7 +48,7 @@ function register(d){
   const token=Utilities.getUuid();
   const created=now();
   const p=ss().getSheetByName('Partners');
-  p.appendRow([partnerId,d.name,d.email,d.phone,d.type,'','Approved',code,token,hashPassword_(d.password),created]);
+  p.appendRow([partnerId,d.name,d.email,d.phone,d.type,'','Approved',code,token,hashPassword_(d.password),created,'','']);
 
   const a=ss().getSheetByName('Applications');
   a.appendRow([id('reg_'),d.name,d.email,d.phone,d.type,'','Registered',created]);
@@ -61,6 +63,35 @@ function register(d){
   return json({ok:true,code:code,dashboard:dashboard});
 }
 
+function requestPasswordReset(d){
+  const email=String(d.email||'').trim().toLowerCase();
+  if(!email)return json({ok:false,error:'Enter your email address.'});
+  const p=findPartnerByEmail(email);
+  if(!p)return json({ok:true,message:'If an account exists for this email, a recovery code has been sent.'});
+  const code=String(Math.floor(100000+Math.random()*900000));
+  const expires=new Date(Date.now()+15*60*1000).toISOString();
+  const sh=ss().getSheetByName('Partners');
+  sh.getRange(p.row,12,1,2).setValues([[hashPassword_(code),expires]]);
+  MailApp.sendEmail(p.email,'Partner password recovery — Salah Iddine BOUDDAT',
+    'Your password recovery code is: '+code+'\\n\\nThis code expires in 15 minutes.\\n\\nIf you did not request this, you can ignore this email.\\n\\n— Salah Iddine BOUDDAT');
+  return json({ok:true,message:'If an account exists for this email, a recovery code has been sent.'});
+}
+
+function resetPassword(d){
+  const email=String(d.email||'').trim().toLowerCase();
+  const code=String(d.code||'').trim();
+  const password=String(d.password||'');
+  if(!email||!code||!password)return json({ok:false,error:'Complete all recovery fields.'});
+  if(password.length<8)return json({ok:false,error:'Password must be at least 8 characters.'});
+  const p=findPartnerByEmail(email);
+  if(!p||!p.resetCodeHash||!p.resetExpires)return json({ok:false,error:'Invalid or expired recovery code.'});
+  if(new Date(p.resetExpires).getTime()<Date.now())return json({ok:false,error:'This recovery code has expired. Request a new one.'});
+  if(hashPassword_(code)!==p.resetCodeHash)return json({ok:false,error:'Invalid or expired recovery code.'});
+  const sh=ss().getSheetByName('Partners');
+  sh.getRange(p.row,10,1,4).setValues([[hashPassword_(password),p.createdAt,'','']]);
+  return json({ok:true,message:'Password updated successfully. You can now log in.'});
+}
+
 function login(d){
   if(!d.email||!d.password)return json({ok:false,error:'Enter your email and password.'});
   const p=findPartnerByEmail(d.email);
@@ -73,7 +104,7 @@ function login(d){
 
 function findPartnerByEmail(email){
   const v=ss().getSheetByName('Partners').getDataRange().getValues();
-  for(let i=1;i<v.length;i++)if(String(v[i][2]).toLowerCase()===String(email).toLowerCase())return{id:v[i][0],name:v[i][1],email:v[i][2],phone:v[i][3],type:v[i][4],status:v[i][6],code:v[i][7],token:v[i][8],passwordHash:v[i][9]};
+  for(let i=1;i<v.length;i++)if(String(v[i][2]).toLowerCase()===String(email).toLowerCase())return{id:v[i][0],name:v[i][1],email:v[i][2],phone:v[i][3],type:v[i][4],status:v[i][6],code:v[i][7],token:v[i][8],passwordHash:v[i][9],createdAt:v[i][10],resetCodeHash:v[i][11]||'',resetExpires:v[i][12]||'',row:i+1};
   return null;
 }
 function findPartnerByEmailAndCode(email,code){

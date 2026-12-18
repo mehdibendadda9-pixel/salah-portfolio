@@ -545,7 +545,7 @@ let runId=0,cartDemo={};const demoProducts=[['Dior','Sauvage',1390],['YSL','Libr
     const root=document.getElementById('work');
     const target=document.getElementById('projects');
     if(!root||!target)return;
-    const meaningful=target.children.length>0 && target.textContent.trim().length>80;
+    const rect=target.getBoundingClientRect(); const child=target.querySelector('article,figure,.collection,.gallery,.webgrid'); const childRect=child?child.getBoundingClientRect():{width:0,height:0}; const meaningful=target.children.length>0 && target.textContent.trim().length>80 && rect.width>0 && rect.height>40 && childRect.width>0 && childRect.height>0;
     if(meaningful)return;
     const data=[
       ['AI / AUTOMATION','AI lead response & booking','Lead qualification, instant responses and booking logic.','flowos.html'],

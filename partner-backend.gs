@@ -37,6 +37,27 @@ function doPost(e){
   return json({ok:false,error:'Unknown action'});
 }
 
+function esc_(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function emailShell_(eyebrow,title,intro,body,ctaText,ctaUrl){
+  const cta=ctaText&&ctaUrl?'<a href="'+esc_(ctaUrl)+'" style="display:inline-block;background:#a8b59b;color:#111714;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;">'+esc_(ctaText)+' ↗</a>':'';
+  return '<!doctype html><html><body style="margin:0;padding:0;background:#0f0b08;font-family:Arial,Helvetica,sans-serif;color:#eee9df;">'
+  +'<div style="width:100%;background:#0f0b08;padding:36px 12px;"><div style="max-width:680px;margin:0 auto;background:#17110d;border:1px solid #493b30;">'
+  +'<div style="height:4px;background:linear-gradient(90deg,#a8b59b,#d9d0c0,#a8b59b);"></div>'
+  +'<div style="padding:28px 30px 18px;border-bottom:1px solid #352a22;"><div style="font-size:20px;font-weight:900;letter-spacing:-.04em;">SALAH BOUDDAT<span style="color:#a8b59b;">.</span></div><div style="font-size:10px;letter-spacing:.18em;color:#8f887f;margin-top:3px;">PORTFOLIO · PARTNER SYSTEM</div></div>'
+  +'<div style="padding:34px 30px;"><div style="font-size:10px;letter-spacing:.18em;color:#a8b59b;font-weight:700;">'+esc_(eyebrow)+'</div>'
+  +'<h1 style="font-size:36px;line-height:1.05;letter-spacing:-.05em;margin:14px 0 12px;color:#f4efe6;">'+esc_(title)+'</h1>'
+  +'<p style="font-size:15px;line-height:1.7;color:#bcb5ab;margin:0 0 24px;">'+intro+'</p>'
+  +body+ (cta?'<div style="margin-top:28px;">'+cta+'</div>':'')
+  +'</div><div style="padding:18px 30px;border-top:1px solid #352a22;color:#746d64;font-size:11px;line-height:1.6;">Salah Iddine BOUDDAT · Partner Program<br>This is an automated message. If you did not request this email, you can safely ignore it.</div>'
+  +'</div></div></body></html>';
+}
+function sendHtml_(to,subject,html,textBody){MailApp.sendEmail({to:to,subject:subject,htmlBody:html,body:textBody});}
+function infoRows_(rows){
+  return '<div style="border:1px solid #3b3028;background:#211913;">'+rows.map(function(r){return '<div style="padding:12px 14px;border-bottom:1px solid #332820;"><span style="display:block;font-size:10px;color:#8f887f;letter-spacing:.12em;text-transform:uppercase;">'+esc_(r[0])+'</span><strong style="display:block;color:#eee9df;font-size:14px;margin-top:4px;">'+esc_(r[1])+'</strong></div>';}).join('')+'</div>';
+}
+
 function register(d){
   if(!d.name||!d.email||!d.phone||!d.type||!d.password)return json({ok:false,error:'Please complete all required fields, including a password.'});
   if(String(d.password).length<8)return json({ok:false,error:'Password must be at least 8 characters.'});
@@ -54,11 +75,18 @@ function register(d){
   a.appendRow([id('reg_'),d.name,d.email,d.phone,d.type,'','Registered',created]);
 
   const dashboard=getSite_()+'/partner-dashboard.html?ref='+encodeURIComponent(code)+'&token='+encodeURIComponent(token);
-  const adminMessage='New partner registration.\\n\\nName: '+d.name+'\\nEmail: '+d.email+'\\nPhone: '+d.phone+'\\nType: '+d.type+'\\nPartner code: '+code+'\\nRegistered: '+created+'\\n\\nDashboard: '+dashboard;
-  MailApp.sendEmail(EMAIL,'New partner registration — '+d.name,adminMessage);
+  const adminMessage='New partner registration.\\nName: '+d.name+'\\nEmail: '+d.email+'\\nPhone: '+d.phone+'\\nType: '+d.type+'\\nPartner code: '+code+'\\nRegistered: '+created+'\\nDashboard: '+dashboard;
+  const adminHtml=emailShell_('NEW PARTNER','New partner registration','A new partner has created an account and can now access the partner interface.',
+    infoRows_([['Name',d.name],['Email',d.email],['Phone / WhatsApp',d.phone],['Partner type',d.type],['Partner code',code],['Registered',created]]),
+    'Open partner dashboard',dashboard);
+  sendHtml_(EMAIL,'New partner registration — '+d.name,adminHtml,adminMessage);
 
   const welcome='Welcome '+d.name+'!\\n\\nYour partner account is now active.\\n\\nPartner code: '+code+'\\nDashboard: '+dashboard+'\\n\\nShare your referral link from the dashboard. You earn 20% on completed and paid projects attributed to you.\\n\\n— Salah Iddine BOUDDAT';
-  MailApp.sendEmail(d.email,'Your partner account is ready — '+code,welcome);
+  const welcomeHtml=emailShell_('PARTNER ACCOUNT','Your partner account is ready','Welcome, '+esc_(d.name)+'. Your account is active and you can start referring clients.',
+    '<p style="font-size:14px;line-height:1.7;color:#c9c1b7;">Your partner code is used for your referral link. Your password remains private and is never included in email.</p>'
+    +infoRows_([['Partner code',code],['Commission','20% of the final project price paid'],['Dashboard',dashboard]]),
+    'Open my partner dashboard',dashboard);
+  sendHtml_(d.email,'Your partner account is ready — '+code,welcomeHtml,welcome);
 
   return json({ok:true,code:code,dashboard:dashboard});
 }
@@ -72,8 +100,10 @@ function requestPasswordReset(d){
   const expires=new Date(Date.now()+15*60*1000).toISOString();
   const sh=ss().getSheetByName('Partners');
   sh.getRange(p.row,12,1,2).setValues([[hashPassword_(code),expires]]);
-  MailApp.sendEmail(p.email,'Partner password recovery — Salah Iddine BOUDDAT',
-    'Your password recovery code is: '+code+'\\n\\nThis code expires in 15 minutes.\\n\\nIf you did not request this, you can ignore this email.\\n\\n— Salah Iddine BOUDDAT');
+  const resetText='Your password recovery code is: '+code+'\\n\\nThis code expires in 15 minutes.\\n\\nIf you did not request this, you can ignore this email.\\n\\n— Salah Iddine BOUDDAT';
+  const resetHtml=emailShell_('SECURITY','Password recovery','We received a request to reset the password for your partner account.',
+    '<div style="text-align:center;border:1px solid #536055;background:#1a211c;padding:24px;margin-top:8px;"><div style="font-size:10px;letter-spacing:.16em;color:#9ca79e;">YOUR RECOVERY CODE</div><div style="font-size:38px;letter-spacing:.18em;font-weight:900;color:#a8b59b;margin-top:10px;">'+esc_(code)+'</div><div style="font-size:12px;color:#aaa39a;margin-top:8px;">Valid for 15 minutes</div></div><p style="font-size:13px;line-height:1.7;color:#9f9890;margin-top:18px;">Never share this code with anyone. If you did not request a password reset, you can safely ignore this email.</p>');
+  sendHtml_(p.email,'Partner password recovery — Salah Iddine BOUDDAT',resetHtml,resetText);
   return json({ok:true,message:'If an account exists for this email, a recovery code has been sent.'});
 }
 
@@ -136,7 +166,11 @@ function referral(d){
   if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid partner'});
   const sh=ss().getSheetByName('Referrals');
   sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);
-  MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need);
+  const referralText='Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need;
+  const referralHtml=emailShell_('NEW REFERRAL','A client was referred to you','A partner has sent a new potential client through the referral system.',
+    infoRows_([['Partner',p.name+' · '+p.code],['Client',d.clientName],['Email',d.clientEmail||'Not provided'],['Phone / WhatsApp',d.clientPhone||'Not provided'],['Need',d.need]]),
+    'Open admin dashboard',getSite_()+'/partner-admin.html');
+  sendHtml_(EMAIL,'New referred client — '+d.clientName,referralHtml,referralText);
   return json({ok:true});
 }
 
@@ -145,7 +179,11 @@ function clientLead(d){
   if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid referral link'});
   const sh=ss().getSheetByName('Referrals');
   sh.appendRow([id('ref_'),p.id,p.name,d.clientName,d.clientEmail||'',d.clientPhone||'',d.need,'Pending',0,0,now(),now()]);
-  MailApp.sendEmail(EMAIL,'New referred client — '+d.clientName,'Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need);
+  const referralText='Partner: '+p.name+' ('+p.code+')\\nClient: '+d.clientName+'\\nEmail: '+(d.clientEmail||'')+'\\nPhone: '+(d.clientPhone||'')+'\\nNeed: '+d.need;
+  const referralHtml=emailShell_('NEW REFERRAL','A client was referred to you','A partner has sent a new potential client through the referral system.',
+    infoRows_([['Partner',p.name+' · '+p.code],['Client',d.clientName],['Email',d.clientEmail||'Not provided'],['Phone / WhatsApp',d.clientPhone||'Not provided'],['Need',d.need]]),
+    'Open admin dashboard',getSite_()+'/partner-admin.html');
+  sendHtml_(EMAIL,'New referred client — '+d.clientName,referralHtml,referralText);
   return json({ok:true});
 }
 

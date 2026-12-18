@@ -43,3 +43,30 @@ const track=(name,data={})=>{try{if(typeof window.va==="function")window.va("eve
 qsa('a[href*="partner"],a[href*="catalogue"],a[href*="whatsapp"],a[href^="mailto:"]').forEach(a=>a.addEventListener("click",()=>track("portfolio_cta",{target:a.getAttribute("href")})));
 window.PXTrack=track;
 })();
+
+/* v3 project showcase enhancement */
+const enhanceShowcase=()=>{
+  qsa(".feature").forEach((el,i)=>{
+    el.classList.add("px-showcase-frame");
+    if(!qs(".px-project-index",el)){
+      const idx=document.createElement("div");
+      idx.className="px-project-index";
+      idx.innerHTML="<span>SELECTED / CASE STUDY</span><b>"+String(i+1).padStart(2,"0")+"</b>";
+      el.prepend(idx);
+    }
+    const link=qs("a[href*='.webp']",el);
+    if(link&&!link.classList.contains("px-image-wrap")){
+      link.classList.add("px-image-wrap");
+    }
+    const meta=qs(".px-project-meta",el);
+    if(!meta){
+      const m=document.createElement("div");
+      m.className="px-project-meta";
+      const tag=qs(".tag",el);
+      m.innerHTML="<span>"+(tag?tag.textContent.replace(/\s+/g," ").trim():"DIGITAL EXPERIENCE")+"</span><i>↗</i>";
+      el.append(m);
+    }
+  });
+  qsa(".webcard").forEach(el=>el.classList.add("px-webcase"));
+};
+enhanceShowcase();

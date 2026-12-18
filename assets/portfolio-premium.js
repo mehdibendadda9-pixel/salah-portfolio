@@ -72,3 +72,23 @@ const enhanceShowcase=()=>{
 };
 enhanceShowcase();
 document.addEventListener("portfolio:rendered",()=>requestAnimationFrame(enhanceShowcase));
+
+/* v6 mobile navigation */
+(()=>{
+  const nav=qs("nav");
+  if(!nav||qs(".px-menu-toggle"))return;
+  const anchors=qsa('a[href^="#"]',nav).filter(a=>a.getAttribute("href")!=="#");
+  if(!anchors.length)return;
+  const toggle=document.createElement("button");
+  toggle.className="px-menu-toggle";toggle.type="button";toggle.setAttribute("aria-label","Open navigation");toggle.setAttribute("aria-expanded","false");
+  toggle.innerHTML="<span></span>";
+  nav.append(toggle);
+  const menu=document.createElement("div");menu.className="px-mobile-menu";menu.id="px-mobile-menu";menu.setAttribute("aria-label","Mobile navigation");
+  anchors.forEach(a=>{const clone=a.cloneNode(true);menu.append(clone)});
+  document.body.append(menu);toggle.setAttribute("aria-controls",menu.id);
+  const close=()=>{toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");menu.classList.remove("open");document.body.classList.remove("px-menu-open")};
+  toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";if(open)close();else{toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation");menu.classList.add("open");document.body.classList.add("px-menu-open")}});
+  menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+  addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  addEventListener("resize",()=>{if(innerWidth>760)close()},{passive:true});
+})();

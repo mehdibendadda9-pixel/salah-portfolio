@@ -19,3 +19,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .px-filter-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.px-search{min-width:220px}
 @media(max-width:760px){.px-top{right:14px;bottom:14px;width:40px;height:40px}.px-casebar{margin:0 6%;font-size:9px}.px-search{min-width:100%}.px-cursor{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px-loader{display:none}.px-reveal{opacity:1;transform:none;transition:none}.px-top,.px-magnetic,.px-parallax{transition:none}.px-card-hover:after{display:none}}
+
+/* v3 cinematic project showcase */
+.px-showcase-frame{position:relative;isolation:isolate}
+.px-showcase-frame:before{content:"";position:absolute;inset:10px;z-index:-1;border:1px solid rgba(200,146,74,.16);transform:translate(10px,10px);border-radius:inherit;transition:transform .5s ease,border-color .5s ease}
+.px-showcase-frame:hover:before{transform:translate(4px,4px);border-color:rgba(200,146,74,.38)}
+.px-project-index{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:#8f9b91;font:9px/1 monospace;letter-spacing:.18em;text-transform:uppercase}
+.px-project-index b{font-weight:400;color:#c8924a}
+.px-project-meta{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:9px}
+.px-project-meta span{font:9px/1.2 monospace;letter-spacing:.12em;text-transform:uppercase;color:#9eaa9f}
+.px-project-meta i{font-style:normal;color:#c8924a;font-size:16px;transition:transform .3s ease}
+.px-showcase-frame:hover .px-project-meta i{transform:translate(4px,-4px)}
+.px-image-wrap{position:relative;overflow:hidden;border-radius:inherit}
+.px-image-wrap:after{content:"VIEW CASE STUDY";position:absolute;right:12px;bottom:12px;padding:7px 9px;background:rgba(7,10,9,.72);border:1px solid rgba(220,231,216,.18);backdrop-filter:blur(8px);color:#e4eadf;font:8px monospace;letter-spacing:.14em;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+.px-showcase-frame:hover .px-image-wrap:after{opacity:1;transform:none}
+.px-story-divider{display:flex;align-items:center;gap:14px;margin:34px 0 18px;color:#7f8b82;font:9px monospace;letter-spacing:.18em;text-transform:uppercase}
+.px-story-divider:before{content:"";width:36px;height:1px;background:#c8924a;box-shadow:0 0 12px rgba(200,146,74,.25)}
+.px-webcase{position:relative;overflow:hidden}
+.px-webcase:after{content:"LIVE EXPERIENCE ↗";position:absolute;top:14px;right:14px;padding:7px 9px;background:rgba(12,8,6,.72);border:1px solid rgba(224,183,122,.3);color:#e0b77a;font:8px monospace;letter-spacing:.12em;opacity:0;transform:translateY(-5px);transition:opacity .3s,transform .3s}
+.px-webcase:hover:after{opacity:1;transform:none}
+.px-webcase .webmark{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.px-webcase:hover .webmark{transform:scale(1.035);filter:saturate(1.12)}
+@media(max-width:760px){.px-image-wrap:after,.px-webcase:after{display:none}.px-showcase-frame:before{inset:6px;transform:translate(6px,6px)}}
+@media(prefers-reduced-motion:reduce){.px-showcase-frame:before,.px-image-wrap:after,.px-webcase:after,.px-webcase .webmark{transition:none}}

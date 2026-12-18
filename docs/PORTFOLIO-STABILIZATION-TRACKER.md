@@ -85,3 +85,14 @@ Goal: improve the selected-work presentation without changing project content, l
 - Added a dedicated mobile layout so every project remains readable, tappable, and visually ordered on small screens.
 - Preserved reduced-motion behavior and avoided new dependencies or heavy assets.
 - Verification: Work CSS contains the new desktop/mobile/reduced-motion rules; the previous conflicting feature-grid declaration is overridden by the new system; branch remains 17 commits ahead of main and 0 behind.
+
+
+## STEP 8 — Work V9 visual rebuild (IN PROGRESS)
+- Replaced the V8 asymmetric Work grid with one coherent editorial composition.
+- Strengthened project-title hierarchy and spacing; removed pill-style CTAs.
+- Standardized image proportions, project metadata rhythm, and hover treatment.
+- Removed redundant artificial Work fallback cards/styles and obsolete fallback injector from `index.html`.
+- Preserved the real Atlas Noir / Dar Sol / FLOWOS renderer, project URLs, EN/FR behavior, Hero/WebGL, and referral functionality.
+- Branch: `work-rebuild-v9`
+- Latest commits: CSS `57b4d362a7951e5f8bd1445a5489c8c4f06dcc8a`; HTML `bd4ca9e049707eb13b96a102ab3a1decf99f83e1`.
+- Deployment intentionally not changed during this correction pass.

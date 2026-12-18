@@ -3,11 +3,15 @@ const ADMIN_KEY='CHANGE_THIS_ADMIN_KEY';
 const EMAIL='salahbouddat7@gmail.com';
 
 function ss(){return SpreadsheetApp.openById(SHEET_ID)}
-function setup(){const s=ss();[['Partners',['id','name','email','phone','type','experience','status','code','token','createdAt']],['Referrals',['id','partnerId','partnerName','clientName','clientEmail','clientPhone','need','status','amount','commission','createdAt','updatedAt']],['Applications',['id','name','email','phone','type','experience','status','createdAt']]].forEach(([n,h])=>{let sh=s.getSheetByName(n)||s.insertSheet(n);if(sh.getLastRow()===0)sh.appendRow(h)})}
+function setup(){const s=ss();[['Partners',['id','name','email','phone','type','experience','status','code','token','passwordHash','createdAt']],['Referrals',['id','partnerId','partnerName','clientName','clientEmail','clientPhone','need','status','amount','commission','createdAt','updatedAt']],['Applications',['id','name','email','phone','type','experience','status','createdAt']]].forEach(([n,h])=>{let sh=s.getSheetByName(n)||s.insertSheet(n);if(sh.getLastRow()===0)sh.appendRow(h);else{const heads=sh.getRange(1,1,1,Math.max(sh.getLastColumn(),h.length)).getValues()[0].map(String);h.forEach((x,i)=>{if(heads[i]!==x)sh.getRange(1,i+1).setValue(x)})}})}
 function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
 function now(){return new Date().toISOString()}
 function id(p){return p+Utilities.getUuid().slice(0,8)}
 function getSite_(){return 'https://salah-portfolio-eta.vercel.app'}
+function hashPassword_(password){
+  const bytes=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(password),Utilities.Charset.UTF_8);
+  return bytes.map(b=>(b<0?b+256:b).toString(16).padStart(2,'0')).join('');
+}
 
 function doGet(e){
   setup();
@@ -32,7 +36,8 @@ function doPost(e){
 }
 
 function register(d){
-  if(!d.name||!d.email||!d.phone||!d.type)return json({ok:false,error:'Please complete all required fields.'});
+  if(!d.name||!d.email||!d.phone||!d.type||!d.password)return json({ok:false,error:'Please complete all required fields, including a password.'});
+  if(String(d.password).length<8)return json({ok:false,error:'Password must be at least 8 characters.'});
   const existing=findPartnerByEmail(d.email);
   if(existing)return json({ok:false,error:'An account already exists for this email. Use Login instead.'});
 
@@ -41,7 +46,7 @@ function register(d){
   const token=Utilities.getUuid();
   const created=now();
   const p=ss().getSheetByName('Partners');
-  p.appendRow([partnerId,d.name,d.email,d.phone,d.type,'','Approved',code,token,created]);
+  p.appendRow([partnerId,d.name,d.email,d.phone,d.type,'','Approved',code,token,hashPassword_(d.password),created]);
 
   const a=ss().getSheetByName('Applications');
   a.appendRow([id('reg_'),d.name,d.email,d.phone,d.type,'','Registered',created]);
@@ -57,15 +62,18 @@ function register(d){
 }
 
 function login(d){
-  const p=findPartnerByEmailAndCode(d.email,d.code);
-  if(!p)return json({ok:false,error:'Invalid email or partner code.'});
+  if(!d.email||!d.password)return json({ok:false,error:'Enter your email and password.'});
+  const p=findPartnerByEmail(d.email);
+  if(!p||p.status!=='Approved')return json({ok:false,error:'Invalid email or password.'});
+  if(!p.passwordHash)return json({ok:false,error:'This account was created before password login was enabled. Please register again with a new email or ask Salah to reset your account.'});
+  if(hashPassword_(d.password)!==p.passwordHash)return json({ok:false,error:'Invalid email or password.'});
   const dashboard=getSite_()+'/partner-dashboard.html?ref='+encodeURIComponent(p.code)+'&token='+encodeURIComponent(p.token);
   return json({ok:true,dashboard:dashboard});
 }
 
 function findPartnerByEmail(email){
   const v=ss().getSheetByName('Partners').getDataRange().getValues();
-  for(let i=1;i<v.length;i++)if(String(v[i][2]).toLowerCase()===String(email).toLowerCase())return{id:v[i][0],name:v[i][1],email:v[i][2],phone:v[i][3],type:v[i][4],status:v[i][6],code:v[i][7],token:v[i][8]};
+  for(let i=1;i<v.length;i++)if(String(v[i][2]).toLowerCase()===String(email).toLowerCase())return{id:v[i][0],name:v[i][1],email:v[i][2],phone:v[i][3],type:v[i][4],status:v[i][6],code:v[i][7],token:v[i][8],passwordHash:v[i][9]};
   return null;
 }
 function findPartnerByEmailAndCode(email,code){

@@ -539,6 +539,32 @@ let runId=0,cartDemo={};const demoProducts=[['Dior','Sauvage',1390],['YSL','Libr
 @media(max-width:900px){#work .wf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#work .wf-grid{grid-template-columns:1fr}.wf-card{min-height:280px}}
 </style>
+<style id="image-reliability-safety">
+.px-image-fallback{min-height:220px;display:grid;place-items:center;padding:32px;background:radial-gradient(circle at 70% 30%,#d9a56633,transparent 26%),radial-gradient(circle at 25% 70%,#a8b59b2e,transparent 30%),linear-gradient(145deg,#2b241c,#101512);color:#e9e2d7;text-align:center;border-radius:inherit}
+.px-image-fallback span{font-size:clamp(24px,4vw,52px);font-weight:650;letter-spacing:-.05em;line-height:.95}
+.px-image-fallback small{display:block;margin-top:12px;color:#aeb8af;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+<script>
+(function(){
+  function fallback(img){
+    if(!img||img.dataset.imageFallbackApplied==='1')return;
+    img.dataset.imageFallbackApplied='1';
+    const label=(img.alt||'Selected project').trim();
+    const box=document.createElement('div');
+    box.className='px-image-fallback';
+    box.setAttribute('role','img');
+    box.setAttribute('aria-label',label+' — visual fallback');
+    const safe=label.replace(/[<>&"]/g,function(ch){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]});
+    box.innerHTML='<div><span>'+safe+'</span><small>Project preview</small></div>';
+    img.replaceWith(box);
+  }
+  document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')fallback(e.target)},true);
+  function checkLoaded(){document.querySelectorAll('img').forEach(function(img){if(img.complete&&img.naturalWidth===0)fallback(img)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkLoaded);
+  else checkLoaded();
+  window.addEventListener('load',checkLoaded);
+})();
+</script>
 <script>
 (function(){
   function ensureWork(){

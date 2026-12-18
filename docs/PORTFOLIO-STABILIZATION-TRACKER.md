@@ -1,0 +1,87 @@
+# Portfolio Stabilization Tracker
+
+Branch: `portfolio-stabilization`
+Base: `main`
+
+## Rule
+One controlled change at a time. After every change:
+1. Verify the affected section.
+2. Verify previously working sections are still intact.
+3. Check desktop + mobile behavior.
+4. Check EN + FR.
+5. Check console/runtime risks.
+6. Record the change before moving on.
+
+## Baseline problems
+
+### Critical
+- [ ] Work content must remain visible even if dynamic rendering fails.
+- [ ] Generated project images need reliable error handling after rendering.
+- [ ] Remove conflicting/duplicated visibility overrides.
+- [ ] Stabilize the CSS cascade before adding new visual effects.
+
+### High
+- [ ] Services and Contact should have resilient rendering.
+- [ ] Mobile navigation must remain usable.
+- [ ] Sitemap should represent important public pages.
+- [ ] Consolidate project data/rendering into one source of truth.
+
+### Medium
+- [ ] Reduce competing interaction layers.
+- [ ] Rebalance homepage hierarchy around selected work.
+- [ ] Consolidate colors/tokens.
+- [ ] Audit accessibility and keyboard interaction.
+- [ ] Audit performance/WebGL behavior.
+
+## Change log
+
+### Step 0 — Baseline
+Status: COMPLETE
+- Created isolated stabilization branch.
+- No production files changed yet.
+
+### Step 1
+Status: COMPLETE
+Goal: establish a safe runtime foundation without changing the visual design.
+- Work fallback now checks actual rendered dimensions before declaring Work healthy.
+- Added delegated image-error handling plus a post-load broken-image check.
+- Broken project images are replaced with an accessible visual placeholder instead of leaving an empty/broken media area.
+- Verification: branch remains 3 commits ahead of main, 0 behind; only the tracker and index.html are changed.
+
+### Step 2
+Status: COMPLETE
+Goal: make the Work/project rendering pipeline deterministic and resilient before changing the visual system.
+- Added an explicit Work render lifecycle: idle → rendering → ready.
+- The primary renderer now marks #projects ready only after all Work/Services/Contact DOM writes complete.
+- The fallback no longer competes with the primary renderer at 120ms; it waits for the render lifecycle, then performs a delayed dimensional health check.
+- Added a render event so the safety check can run immediately after a successful language switch without racing the renderer.
+- Added a one-shot fallback guard so the emergency Work content cannot be injected repeatedly.
+- Verification: the main Work renderer remains the single content source; fallback is now a true failure path rather than a parallel renderer.
+
+## Do-not-break list
+- Hero WebGL
+- EN/FR switch
+- Project detail pages
+- Existing project assets
+- CV link
+- Email/WhatsApp contact
+- Partner page
+- Catalogue page
+- Showreel
+- Lightbox
+- Reduced-motion support
+
+## Verification gate
+Do not begin the next step until Step 1 is verified.
+
+
+### Step 7 — Work visual alignment
+Status: COMPLETE
+Goal: improve the selected-work presentation without changing project content, links, rendering logic, or existing assets.
+- Replaced the Work section's competing feature-grid geometry with one aligned editorial grid.
+- Made the first project the clear featured case study and aligned the other two as supporting projects instead of leaving uneven/unused space.
+- Standardized project image frames, metadata spacing, titles, descriptions, CTA treatment, borders, radii, and hover behavior.
+- Added a restrained featured marker and consistent directional cues while preserving the existing lightbox and project-page links.
+- Added a dedicated mobile layout so every project remains readable, tappable, and visually ordered on small screens.
+- Preserved reduced-motion behavior and avoided new dependencies or heavy assets.
+- Verification: Work CSS contains the new desktop/mobile/reduced-motion rules; the previous conflicting feature-grid declaration is overridden by the new system; branch remains 17 commits ahead of main and 0 behind.

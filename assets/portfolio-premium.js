@@ -12,7 +12,8 @@ if(!reduce&&!sessionStorage.getItem("px-loader-seen")){const loader=document.cre
 
 /* Reveal engine */
 const revealTargets=qsa("section,article,.card,.feature,.collection,.project,.service,.webcard,.panel,.final,.story,.architecture,.workspace,.grid");
-revealTargets.forEach((el,i)=>{if(!el.classList.contains("px-reveal")){el.classList.add("px-reveal");el.style.transitionDelay=Math.min(i%6,5)*45+"ms"}});
+const revealSafe=el=>!el.closest("#work")&&!el.matches("#work *");
+revealTargets.forEach((el,i)=>{if(revealSafe(el)&&!el.classList.contains("px-reveal")){el.classList.add("px-reveal");el.style.transitionDelay=Math.min(i%6,5)*45+"ms"}});
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("px-visible");io.unobserve(e.target)}}),{threshold:.07,rootMargin:"0px 0px -7%"});revealTargets.forEach(e=>io.observe(e))}else revealTargets.forEach(e=>e.classList.add("px-visible"));
 
 /* Section-aware navigation */
@@ -70,3 +71,4 @@ const enhanceShowcase=()=>{
   qsa(".webcard").forEach(el=>el.classList.add("px-webcase"));
 };
 enhanceShowcase();
+document.addEventListener("portfolio:rendered",()=>requestAnimationFrame(enhanceShowcase));

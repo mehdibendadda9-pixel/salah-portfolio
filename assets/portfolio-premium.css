@@ -433,3 +433,27 @@ body>.progress{display:none}
   color:var(--ui-ink)!important;
 }
 .partner-public .number,.partner-public .num{color:var(--ui-gold)!important}
+
+/* v10.1 direct-client catalogue entry point */
+.client-catalogue-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  margin:clamp(44px,6vw,72px) 0 8px;
+  padding:clamp(26px,4vw,42px) 0;
+  border-top:1px solid var(--ui-line);
+  border-bottom:1px solid var(--ui-line);
+}
+.client-catalogue-cta h3{
+  margin:8px 0 8px;
+  color:var(--ui-ink);
+  font-size:clamp(28px,4vw,48px);
+  line-height:1;
+  letter-spacing:-.045em;
+}
+.client-catalogue-cta p{margin:0;max-width:620px;color:var(--ui-muted);line-height:1.7}
+.client-catalogue-cta .cta{margin:0;white-space:nowrap}
+@media(max-width:700px){
+  .client-catalogue-cta{align-items:flex-start;flex-direction:column}
+}

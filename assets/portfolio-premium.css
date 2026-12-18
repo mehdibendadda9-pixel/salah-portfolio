@@ -48,3 +48,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 #work #projects[data-render-state="ready"],#work #projects[data-render-state="ready"] .collection,#work #projects[data-render-state="ready"] .work-figure,#work #projects[data-render-state="ready"] .brand-card,#work #projects[data-render-state="ready"] .webcard{opacity:1;transform:none}
 #work .px-reveal{transition:none}
 @media(prefers-reduced-motion:reduce){#work .px-reveal{transition:none;opacity:1;transform:none}}
+
+/* v5 cascade normalization — one calm visual contract */
+:root{
+  --ui-ink:#252824;--ui-paper:#F3F1EA;--ui-paper-2:#E9E7DE;--ui-line:#D5D4CC;
+  --ui-muted:#666B63;--ui-accent:#A8B59B;--ui-gold:#C8924A;--ui-dark:#202420;--ui-dark-2:#171B18;
+}
+body{background-color:var(--ui-paper);color:var(--ui-ink)}
+main,nav,footer{max-width:1440px}
+nav{color:var(--ui-ink);border-color:var(--ui-line)}
+section{border-top-color:var(--ui-line)}
+p{color:var(--ui-muted)}
+h1,h2,h3,h4{color:inherit}
+.links a{color:#4f544e}.links a:hover,.px-nav-active{color:var(--ui-dark)!important}
+.cta{background:var(--ui-dark);color:#fff}.secondary{background:transparent;color:var(--ui-dark);border-color:var(--ui-dark)}
+.hero{background:var(--ui-dark);color:#fff;border-color:#353a35}.hero p{color:#c9cec8}.hero .cta:not(.secondary){background:var(--ui-accent);color:#101313}
+#work{color:var(--ui-ink)}
+#work .collection{border-bottom-color:var(--ui-line)}
+#work .gallery a,#work .feature a{background:#e6e4dc}
+#work .gallery figcaption,#work .feature p{color:var(--ui-muted)}
+#work .tag,#work .px-project-index,#work .px-project-meta span{color:#687168}
+#work .px-project-index b,#work .px-project-meta i{color:var(--ui-gold)}
+.contact{background:var(--ui-dark)}
+.contact p{color:#c9cec8}
+/* Keep only the premium progress indicator; hide the legacy duplicate. */
+body>.progress{display:none}
+/* Reveal is opt-in only; explicit visible state always wins. */
+.px-reveal.px-visible{opacity:1;transform:none}
+.reveal.seen{opacity:1;transform:none}
+@media(max-width:760px){
+  nav{max-width:none}
+  .links{gap:8px}
+  .links a{display:none}
+  .lang{flex:0 0 auto}
+}

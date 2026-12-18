@@ -73,3 +73,15 @@ Goal: make the Work/project rendering pipeline deterministic and resilient befor
 
 ## Verification gate
 Do not begin the next step until Step 1 is verified.
+
+
+### Step 7 — Work visual alignment
+Status: COMPLETE
+Goal: improve the selected-work presentation without changing project content, links, rendering logic, or existing assets.
+- Replaced the Work section's competing feature-grid geometry with one aligned editorial grid.
+- Made the first project the clear featured case study and aligned the other two as supporting projects instead of leaving uneven/unused space.
+- Standardized project image frames, metadata spacing, titles, descriptions, CTA treatment, borders, radii, and hover behavior.
+- Added a restrained featured marker and consistent directional cues while preserving the existing lightbox and project-page links.
+- Added a dedicated mobile layout so every project remains readable, tappable, and visually ordered on small screens.
+- Preserved reduced-motion behavior and avoided new dependencies or heavy assets.
+- Verification: Work CSS contains the new desktop/mobile/reduced-motion rules; the previous conflicting feature-grid declaration is overridden by the new system; branch remains 17 commits ahead of main and 0 behind.

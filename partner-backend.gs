@@ -153,7 +153,83 @@ function validRegistration_(d){
 function validClient_(d){
   return text_(d.clientName,120)&&text_(d.need,1000)&&(!d.clientEmail||email_(d.clientEmail))&&(!d.clientPhone||text_(d.clientPhone,40));
 }
-function sendHtml_(to,subject,html,textBody){MailApp.sendEmail({to:to,subject:subject,htmlBody:html,body:textBody})}
+function queueEmail_(to,subject,html,textBody){
+  const props=props_();
+  const key='MAILQ_'+Utilities.getUuid().replace(/-/g,'');
+  props.setProperty(key,JSON.stringify({
+    to:String(to||''),
+    subject:String(subject||''),
+    html:String(html||''),
+    text:String(textBody||''),
+    createdAt:now(),
+    attempts:0
+  }));
+}
+
+function sendHtml_(to,subject,html,textBody){
+  queueEmail_(to,subject,html,textBody);
+}
+
+function processMailQueue(){
+  const props=props_();
+  const all=props.getProperties();
+  const keys=Object.keys(all).filter(function(k){
+    return k.indexOf('MAILQ_')===0;
+  });
+
+  for(let i=0;i<Math.min(keys.length,3);i++){
+    const key=keys[i];
+
+    try{
+      const job=JSON.parse(all[key]);
+
+      if(!job.to||!job.subject){
+        props.deleteProperty(key);
+        continue;
+      }
+
+      MailApp.sendEmail({
+        to:job.to,
+        subject:job.subject,
+        htmlBody:job.html,
+        body:job.text
+      });
+
+      props.deleteProperty(key);
+
+    }catch(err){
+      try{
+        const job=JSON.parse(all[key]);
+        job.attempts=(Number(job.attempts)||0)+1;
+
+        if(job.attempts>=3){
+          props.deleteProperty(key);
+        }else{
+          props.setProperty(key,JSON.stringify(job));
+        }
+      }catch(e){
+        props.deleteProperty(key);
+      }
+    }
+  }
+}
+
+function installMailQueue(){
+  const triggers=ScriptApp.getProjectTriggers();
+  const exists=triggers.some(function(t){
+    return t.getHandlerFunction()==='processMailQueue';
+  });
+
+  if(!exists){
+    ScriptApp.newTrigger('processMailQueue')
+      .timeBased()
+      .everyMinutes(1)
+      .create();
+  }
+
+  setup();
+  return 'Mail queue installed.';
+}
 function esc_(v){
   return String(v==null?'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }

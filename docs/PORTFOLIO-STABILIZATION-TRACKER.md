@@ -85,3 +85,14 @@ Goal: improve the selected-work presentation without changing project content, l
 - Added a dedicated mobile layout so every project remains readable, tappable, and visually ordered on small screens.
 - Preserved reduced-motion behavior and avoided new dependencies or heavy assets.
 - Verification: Work CSS contains the new desktop/mobile/reduced-motion rules; the previous conflicting feature-grid declaration is overridden by the new system; branch remains 17 commits ahead of main and 0 behind.
+### Audit T3 — SEO, favicon, social metadata and security
+Status: COMPLETE
+Date: 2026-12-19
+- Added favicon coverage to the HTML pages.
+- Added the 1200×630 social preview generated from `work/brand-salah.webp` and wired index social metadata to it.
+- Added Open Graph dimensions, alt text and locale, plus Twitter image metadata.
+- Kept private partner/admin/referral pages noindex/no-referrer and added security/cache headers in `vercel.json`.
+- Updated sitemap coverage for the public catalogue, partner entry, and selected project pages.
+- Added JSON-LD Person image/email and an owner-only `sameAs` TODO without inventing URLs.
+- Hardened the secondary portrait image with intrinsic dimensions and lazy/async decoding.
+- Verification gate: repository metadata checks pass before T4.

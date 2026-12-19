@@ -365,7 +365,6 @@ function doGet(){
 }
 function doPost(e){
   try{
-    setup();
     let d={};
     try{d=JSON.parse(e&&e.postData&&e.postData.contents||'{}')}catch(x){return json({ok:false,error:'Invalid request'})}
     switch(String(d.action||'')){

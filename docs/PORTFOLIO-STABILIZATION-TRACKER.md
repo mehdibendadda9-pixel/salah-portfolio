@@ -104,3 +104,15 @@ Date: 2026-12-19
 - Added static Email and WhatsApp links to `#contactLinks`.
 - Kept the existing JavaScript renderer intact so it still overwrites these containers after initialization and language changes.
 - Verification: static containers contain 5 project groups, 4 services, and both contact channels before JavaScript executes.
+### Audit T5 — partner backend hardening
+Status: COMPLETE (source hardening verified; live Apps Script redeploy requires the owner's Apps Script deployment access)
+Date: 2026-12-19
+- Moved SHEET_ID, ADMIN_KEY, and HASH_PEPPER to Script Properties; ADMIN_EMAIL is configurable and aligned to the owner email.
+- Replaced direct SHA-256 password storage with salted, peppered, iterated v2 hashes; legacy hashes require password reset.
+- Added login/recovery throttling so the sixth failed attempt is blocked within the throttle window.
+- Added randomDigits_, safeEq_, email/length validation, and formula-injection-safe cell_() handling for Sheets writes.
+- Changed registrations to Pending until approval and linked Applications to Partners for approval status changes.
+- Changed admin access to POST-body authentication; admin GET/key URLs no longer work.
+- Replaced partner URL tokens with short-lived session tokens held in sessionStorage and sent in POST bodies; added logout/session expiry handling.
+- Updated partner, dashboard, admin, and referral pages to use the hardened POST flow.
+- Live Apps Script redeployment could not be executed with the available repository tooling, so deployment verification is SKIPPED.

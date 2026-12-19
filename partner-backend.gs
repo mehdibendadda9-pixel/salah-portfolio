@@ -113,8 +113,6 @@ function setup(){
     ['Applications',['id','name','email','phone','type','experience','status','createdAt','partnerId']]
   ];
   defs.forEach(function(pair){const sh=s.getSheetByName(pair[0])||s.insertSheet(pair[0]);ensureHeaders_(sh,pair[1])});
-  const p=s.getSheetByName('Partners');
-  if(p.getLastRow()>1)p.getRange(2,9,p.getLastRow()-1,1).clearContent();
   return s;
 }
 function findPartnerByEmail(email){

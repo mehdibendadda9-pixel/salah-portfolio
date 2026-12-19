@@ -46,6 +46,7 @@ window.PXTrack=track;
 })();
 
 /* v3 project showcase enhancement */
+const qs=(s,r=document)=>r.querySelector(s),qsa=(s,r=document)=>[...r.querySelectorAll(s)];
 const enhanceShowcase=()=>{
   qsa(".feature").forEach((el,i)=>{
     el.classList.add("px-showcase-frame");

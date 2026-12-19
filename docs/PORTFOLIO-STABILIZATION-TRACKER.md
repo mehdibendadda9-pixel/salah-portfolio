@@ -96,3 +96,11 @@ Date: 2026-12-19
 - Added JSON-LD Person image/email and an owner-only `sameAs` TODO without inventing URLs.
 - Hardened the secondary portrait image with intrinsic dimensions and lazy/async decoding.
 - Verification gate: repository metadata checks pass before T4.
+### Audit T4 — static HTML content without JavaScript
+Status: COMPLETE
+Date: 2026-12-19
+- Added static Work markup to `#projects` using the same project/group data consumed by the renderer, including the web prototypes.
+- Added four static service cards to `#serviceList` using the same four service definitions as the JavaScript renderer.
+- Added static Email and WhatsApp links to `#contactLinks`.
+- Kept the existing JavaScript renderer intact so it still overwrites these containers after initialization and language changes.
+- Verification: static containers contain 5 project groups, 4 services, and both contact channels before JavaScript executes.

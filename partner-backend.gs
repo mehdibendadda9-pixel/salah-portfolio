@@ -25,7 +25,7 @@ function randomCode_(n){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';
 function randomDigits_(n){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s;}
 function bytesToHex_(bytes){return bytes.map(b=>('0'+(b<0?b+256:b).toString(16)).slice(-2)).join('');}
 function sha256_(str){return bytesToHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(str),Utilities.Charset.UTF_8));}
-function hashSecret_(password,salt){let h=sha256_(pepper_()+'|'+salt+'|'+String(password));for(let i=1;i<PASSWORD_ITERATIONS;i++)h=sha256_(h+'|'+pepper_()+'|'+salt);return 'v2$'+salt+'$'+h;}
+function hashSecret_(password,salt){const pepper=pepper_();let h=sha256_(pepper+'|'+salt+'|'+String(password));for(let i=1;i<PASSWORD_ITERATIONS;i++)h=sha256_(h+'|'+pepper+'|'+salt);return 'v2$'+salt+'$'+h;}
 function verifySecret_(password,stored){const parts=String(stored||'').split('$');if(parts.length!==3||parts[0]!=='v2')return false;return safeEq_(hashSecret_(password,parts[1]),stored);}
 function safeEq_(a,b){a=String(a||'');b=String(b||'');let diff=a.length^b.length,n=Math.max(a.length,b.length);for(let i=0;i<n;i++)diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return diff===0;}
 function throttleKey_(kind,id){return 'THR_'+kind+'_'+sha256_(String(id||''));}

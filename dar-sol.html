@@ -2,7 +2,7 @@
 <html lang="en">
 <head><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Dar Sol — a Marrakech boutique hotel website concept by Salah Iddine BOUDDAT.">
+<meta name="description" content="Dar Sol — a Marrakech boutique hotel website concept by LUME STUDIO.">
 <title>Dar Sol — Marrakech Boutique Hotel Concept</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1e5d1;color:#302d20;font:15px/1.65 Arial,sans-serif}a{color:inherit}.olive{color:#39452a}
@@ -15,7 +15,7 @@ form{background:#ead9bd;padding:30px}.fields{display:grid;grid-template-columns:
 footer{padding:35px 5%;border-top:1px solid #302d2020;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#6a6255}
 :focus-visible{outline:2px solid #39452a;outline-offset:4px}@media(max-width:760px){nav strong{font-size:13px}.hero{min-height:78vh;padding:110px 6% 55px;background-position:62% center}.hero p{font-size:16px}.grid,.story,.facts,.fields{grid-template-columns:1fr}section{padding:70px 6%}.story-art{min-height:380px}.section-head{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><link rel="stylesheet" href="assets/portfolio-premium.css"></head>
+</style><link rel="stylesheet" href="assets/portfolio-premium.css"></head>
 <body>
 <nav><a href="index.html#work">← STUDIO</a><strong>DAR SOL</strong><a href="#reserve">RESERVE</a></nav>
 <header class="hero"><div class="hero-copy"><div class="eyebrow">Marrakech · Boutique hotel concept</div><h1>Stay somewhere<br>with soul.</h1><p>A slower rhythm, warm textures and the spirit of Moroccan hospitality — translated into a calm, conversion-focused digital experience.</p><div class="meta"><span>01 / Identity</span><span>02 / Hospitality</span><span>03 / Booking UX</span></div><a class="btn" href="#rooms">Explore the rooms</a></div></header>
@@ -25,9 +25,9 @@ footer{padding:35px 5%;border-top:1px solid #302d2020;display:flex;justify-conte
 <section><div class="eyebrow olive">03 / What the guest needs</div><h2>Clarity without losing character.</h2><div class="facts"><div class="fact"><b>01</b><h3>Atmosphere</h3><p>Strong visual storytelling establishes the destination before the visitor sees a rate.</p></div><div class="fact"><b>02</b><h3>Choice</h3><p>Room differences and prices are visible without forcing the guest through a complex funnel.</p></div><div class="fact"><b>03</b><h3>Action</h3><p>The reservation calculator gives immediate feedback while clearly remaining a concept demo.</p></div></div></section>
 <section id="reserve"><div class="eyebrow olive">04 / Reserve</div><h2>Plan your Marrakech escape.</h2><form id="booking"><div class="fields"><label>Check in<input type="date" id="arrival" required></label><label>Check out<input type="date" id="departure" required></label><label>Room<select id="room"><option value="120">Courtyard Room</option><option value="185">Atlas Suite</option><option value="260">Dar Sol Residence</option></select></label><label>Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><button class="btn">Calculate stay</button><p id="quote" class="notice" role="status"></p></form></section>
 </main>
-<footer><span>Independent portfolio concept · Demonstration only</span><a href="index.html#work">Back to Salah Iddine BOUDDAT</a></footer>
+<footer><span>LUME STUDIO concept · Demonstration only</span><span>·</span> <a href="index.html#contact">Discuss a similar project ↗</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html#work">Back to LUME STUDIO</a></footer>
 <script>
 const a=document.getElementById('arrival'),d=document.getElementById('departure'),r=document.getElementById('room'),g=document.getElementById('guests'),q=document.getElementById('quote'),fmt=x=>new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10);
 a.min=fmt(new Date());a.value=a.min;function next(){let x=new Date(a.value+'T12:00:00');x.setDate(x.getDate()+1);d.min=fmt(x);if(!d.value||d.value<d.min)d.value=d.min}a.onchange=next;next();
 document.getElementById('booking').onsubmit=e=>{e.preventDefault();let n=(Date.parse(d.value)-Date.parse(a.value))/86400000;if(n<=0||!Number.isFinite(n)){q.textContent='Choose valid stay dates.';return}if(+g.value>(+r.value===260?4:2)){q.textContent='Please select the residence for more than two guests.';return}q.textContent=`${n} night(s) · €${n*+r.value} estimated total. Concept preview only; no reservation has been made.`}
-</script><script defer src="assets/portfolio-premium.js"></script></body></html>
+</script><script defer src="assets/portfolio-premium.js"></script><script defer src="assets/privacy-consent.js"></script></body></html>

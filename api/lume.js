@@ -26,10 +26,11 @@ export default async function handler(req, res) {
     if (!ALLOWED_ACTIONS.has(String(payload.action || ""))) return res.status(400).json({ ok: false, error: "Unknown action." });
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
-    let upstream;
-    try { upstream = await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:controller.signal}); }
-    finally { clearTimeout(timeout); }
-    const body = await upstream.text();
+    let upstream, body;
+    try {
+      upstream = await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:controller.signal});
+      body = await upstream.text();
+    } finally { clearTimeout(timeout); }
     let json;
     try { json = JSON.parse(body); } catch (_) { return res.status(502).json({ ok: false, error: "Unexpected response from the service. Please try again." }); }
     res.status(upstream.status);

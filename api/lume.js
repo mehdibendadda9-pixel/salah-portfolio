@@ -1,6 +1,6 @@
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwq03rm3d2B3LyQdZ0jb8TgkDfIsFSbJ-100UY8ijNlK2DJNI1uzWgcdvfoGwHtyuHnFQ/exec";
 const ALLOWED_ACTIONS = new Set(["register","login","requestReset","resetPassword","referralStatus","createReferral","clientRegister","clientLogin","clientQuote"]);
-const UPSTREAM_TIMEOUT_MS = 12000;
+const UPSTREAM_TIMEOUT_MS = 25000;
 const MAX_REDIRECTS = 4;
 const MAX_BODY_BYTES = 10 * 1024;
 

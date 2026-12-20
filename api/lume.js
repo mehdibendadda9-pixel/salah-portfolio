@@ -26,6 +26,8 @@ export default async function handler(req, res) {
     if (new TextEncoder().encode(JSON.stringify(payload)).byteLength > MAX_BODY_BYTES) return res.status(413).json({ ok: false, error: "Request is too large." });
     if (!ALLOWED_ACTIONS.has(String(payload.action || ""))) return res.status(400).json({ ok: false, error: "Unknown action." });
     const controller = new AbortController();
+    const startedAt = Date.now();
+    console.log("[LUME] request", String(payload.action || ""), "started");
     const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
     let upstream;
     try {
@@ -47,6 +49,7 @@ export default async function handler(req, res) {
           signal: controller.signal
         });
 
+        console.log("[LUME] upstream response", upstream.status, "after", Date.now() - startedAt, "ms");
         if (![301, 302, 303, 307, 308].includes(upstream.status)) break;
 
         const location = upstream.headers.get("location");
@@ -61,6 +64,7 @@ export default async function handler(req, res) {
       }
 
       const body = await upstream.text();
+      console.log("[LUME] upstream body received after", Date.now() - startedAt, "ms", "bytes", body.length);
       let json;
       try {
         json = JSON.parse(body);
@@ -79,6 +83,7 @@ export default async function handler(req, res) {
       clearTimeout(timeout);
     }
   } catch (error) {
+    console.error("[LUME] proxy error", error && error.name, error && error.message);
     if (error && error.name === "AbortError") return res.status(504).json({ ok:false,error:"The service is taking too long. Please try again." });
     return res.status(502).json({ ok:false,error:"The LUME backend could not be reached." });
   }

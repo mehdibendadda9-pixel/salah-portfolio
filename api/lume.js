@@ -61,6 +61,20 @@ export default async function handler(req, res) {
         }
 
         url = new URL(location, url).toString();
+
+        // Apps Script normally returns 302 after executing doPost, with the
+        // actual response available at the redirect target via GET. Only
+        // preserve POST for redirects that explicitly require it (307/308).
+        if ([301, 302, 303].includes(upstream.status)) {
+          upstream = await fetch(url, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            redirect: "manual",
+            signal: controller.signal
+          });
+          console.log("[LUME] redirect GET response", upstream.status, "after", Date.now() - startedAt, "ms");
+          break;
+        }
       }
 
       const body = await upstream.text();

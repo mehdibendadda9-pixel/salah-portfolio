@@ -50,10 +50,21 @@ function setup(){
   installMailQueue();return 'LUME sheets and mail queue are ready.';
 }
 function installMailQueue(){const exists=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='processMailQueue');if(!exists)ScriptApp.newTrigger('processMailQueue').timeBased().everyMinutes(1).create();return 'Mail queue trigger ready.';}
-function objects_(sh){const lc=sh.getLastColumn(),lr=sh.getLastRow();if(!lc||lr<2)return [];const h=sh.getRange(1,1,1,lc).getValues()[0].map(String),v=sh.getRange(2,1,lr-1,lc).getValues();return v.map((row,i)=>{const o={_row:i+2};h.forEach((k,j)=>o[k]=row[j]);return o});}
-function row_(sh,obj){const h=sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0].map(String);return h.map(k=>obj[k]===undefined?'':obj[k]);}
-function saveFields_(sh,row,fields){const h=sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0].map(String);Object.keys(fields).forEach(k=>{const i=h.indexOf(k);if(i>=0)sh.getRange(row,i+1).setValue(fields[k])});}
-function findBy_(sheet,field,value){const needle=String(value||'').toLowerCase();return objects_(sheet).find(x=>String(x[field]||'').toLowerCase()===needle)||null;}
+function headers_(sh){const lc=sh.getLastColumn();return lc?sh.getRange(1,1,1,lc).getValues()[0].map(String):[];}
+function objects_(sh){const lc=sh.getLastColumn(),lr=sh.getLastRow();if(!lc||lr<2)return [];const h=headers_(sh),v=sh.getRange(2,1,lr-1,lc).getValues();return v.map((row,i)=>{const o={_row:i+2};h.forEach((k,j)=>o[k]=row[j]);return o});}
+function row_(sh,obj){return headers_(sh).map(k=>obj[k]===undefined?'':obj[k]);}
+function saveFields_(sh,row,fields){const h=headers_(sh),values=sh.getRange(row,1,1,h.length).getValues()[0];Object.keys(fields).forEach(k=>{const i=h.indexOf(k);if(i>=0)values[i]=fields[k]});sh.getRange(row,1,1,h.length).setValues([values]);}
+function findBy_(sheet,field,value){
+  const needle=String(value||'').trim();
+  if(!needle)return null;
+  const h=headers_(sheet),col=h.indexOf(field)+1,lr=sheet.getLastRow();
+  if(col<1||lr<2)return null;
+  const cell=sheet.getRange(2,col,lr-1,1).createTextFinder(needle).matchCase(false).matchEntireCell(true).findNext();
+  if(!cell)return null;
+  const row=sheet.getRange(cell.getRow(),1,1,h.length).getValues()[0],o={_row:cell.getRow()};
+  h.forEach((k,i)=>o[k]=row[i]);
+  return o;
+}
 function issueSession_(sh,row){const token=Utilities.getUuid()+'_'+Utilities.getUuid(),expires=Date.now()+SESSION_TTL_MS;saveFields_(sh,row,{sessionHash:sha256_(token),sessionExpires:expires});return token;}
 function findPartnerSession_(token){if(!token)return null;const sh=getOrCreateSheet_('Partners',['id']);return objects_(sh).find(x=>x.sessionHash&&safeEq_(sha256_(token),x.sessionHash)&&Number(x.sessionExpires||0)>Date.now())||null;}
 function findClientSession_(token){if(!token)return null;const sh=getOrCreateSheet_('Clients',['id']);return objects_(sh).find(x=>x.sessionHash&&safeEq_(sha256_(token),x.sessionHash)&&Number(x.sessionExpires||0)>Date.now())||null;}

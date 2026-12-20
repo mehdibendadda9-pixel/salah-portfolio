@@ -40,5 +40,4 @@ export default async function handler(req, res) {
     if (error && error.name === "AbortError") return res.status(504).json({ ok:false,error:"The service is taking too long. Please try again." });
     return res.status(502).json({ ok:false,error:"The LUME backend could not be reached." });
   }
-  }
 }

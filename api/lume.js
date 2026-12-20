@@ -13,10 +13,19 @@ export default async function handler(req, res) {
   }
 
   try {
+    let payload = req.body;
+    if (typeof payload === "string") {
+      try { payload = JSON.parse(payload); }
+      catch (_) { return res.status(400).json({ ok: false, error: "Invalid request body." }); }
+    }
+    if (!payload || typeof payload !== "object") {
+      return res.status(400).json({ ok: false, error: "Invalid request body." });
+    }
+
     const upstream = await fetch(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(req.body || {})
+      body: JSON.stringify(payload)
     });
     const body = await upstream.text();
     res.status(upstream.status);
@@ -24,6 +33,7 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     return res.send(body);
   } catch (error) {
+    console.error("LUME proxy error:", error);
     return res.status(502).json({ ok: false, error: "The LUME backend could not be reached." });
   }
 }

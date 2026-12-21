@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://salah-portfolio-eta.vercel.app/sitemap.xml

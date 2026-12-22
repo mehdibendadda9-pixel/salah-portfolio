@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080807">
+<meta name="description" content="Salah Iddine BOUDDAT — digital designer and developer creating websites, identities and intelligent digital systems.">
+<title>Salah Iddine BOUDDAT — Selected Work</title>
+<style>
+:root{--bg:#080807;--ink:#eeeae2;--muted:#8f8a80;--line:#25231f;--warm:#b7ad9e;--gold:#c9a36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+::selection{background:#eeeae2;color:#080807}
+.shell{width:min(1320px,90vw);margin:auto}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bdb7ad}
+.mark{font-weight:650;letter-spacing:-.02em;color:var(--ink);font-size:14px}
+.navlinks{display:flex;gap:28px}.navlinks a{opacity:.68;transition:opacity .25s}.navlinks a:hover{opacity:1}
+.hero{min-height:calc(100vh - 84px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:7vw;position:relative;padding:8vh 0 10vh}
+.hero:before{content:"";position:absolute;inset:0 -20vw 0 -20vw;pointer-events:none;background:radial-gradient(ellipse at 74% 47%,#d7d0c01b 0 8%,transparent 29%),linear-gradient(118deg,transparent 45%,#f0eadf0d 45.2%,transparent 45.8%);opacity:.8}
+.kicker{font:10px/1 monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--warm)}
+.hero h1{font:500 clamp(66px,10vw,150px)/.82 Georgia,"Times New Roman",serif;letter-spacing:-.075em;margin:24px 0 30px;max-width:850px}
+.hero h1 em{font-style:normal;color:#777268}
+.hero-copy p{max-width:500px;color:#a9a49a;font-size:16px}
+.hero-meta{display:flex;gap:28px;margin-top:42px;font:10px monospace;letter-spacing:.12em;text-transform:uppercase;color:#706b63}
+.hero-art{position:relative;min-height:590px;display:grid;place-items:center}
+.orbit{position:absolute;width:min(38vw,480px);aspect-ratio:1;border:1px solid #d6cdbd18;border-radius:50%;transform:rotateX(66deg) rotateZ(-18deg);box-shadow:0 0 80px #d7cdbb08}
+.form{position:relative;width:min(27vw,340px);aspect-ratio:.72;background:radial-gradient(circle at 62% 30%,#fff7e733,transparent 14%),linear-gradient(150deg,#0c0c0b,#272521 48%,#080807 72%);border-radius:52% 48% 47% 53%;transform:rotate(-19deg);box-shadow:inset 28px 0 45px #fff8,inset -35px -35px 55px #000,0 45px 90px #000;filter:contrast(1.06)}
+.form:after{content:"";position:absolute;inset:8% 10%;border:1px solid #f1eadf16;border-radius:50%;transform:rotate(21deg)}
+.light{position:absolute;width:65%;height:2px;background:#eee8dc;box-shadow:0 0 45px 8px #e6ddce55;transform:rotate(-22deg);top:29%;right:2%;opacity:.75}
+.silhouette{position:absolute;bottom:5%;left:13%;width:2px;height:78px;background:#060606;box-shadow:0 0 0 8px #060606;border-radius:50% 50% 0 0;opacity:.85}
+.silhouette:before{content:"";position:absolute;width:18px;height:18px;background:#060606;border-radius:50%;left:-8px;top:-20px}
+.hero-note{position:absolute;right:0;bottom:2%;font:9px monospace;letter-spacing:.18em;text-transform:uppercase;color:#716b61;writing-mode:vertical-rl}
+.section{padding:130px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px}
+.section-index{font:10px monospace;color:#625e57;letter-spacing:.18em}
+.section h2{font:500 clamp(42px,6vw,86px)/.9 Georgia,serif;letter-spacing:-.065em;margin:0;max-width:800px}
+.section-head p{max-width:360px;color:#777169;margin:0}
+.project-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px 28px}
+.project{min-width:0}.project:nth-child(even){margin-top:120px}.project-media{position:relative;overflow:hidden;background:#121210;border:1px solid #24221e}
+.project-media:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#fff 45%,transparent 56%);opacity:0;transform:translateX(-100%);transition:transform .9s ease,opacity .3s}
+.project:hover .project-media:after{opacity:.07;transform:translateX(100%)}
+.project-media img{display:block;width:100%;aspect-ratio:1.18/1;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}.project:hover img{transform:scale(1.035);filter:brightness(1.08)}
+.project:nth-child(even) .project-media img{aspect-ratio:1/1.08}
+.project-info{padding:17px 0 0;display:grid;grid-template-columns:1fr auto;gap:20px}
+.project-name{font:400 clamp(26px,3.3vw,46px)/.95 Georgia,serif;letter-spacing:-.04em}
+.project-type{font:9px monospace;letter-spacing:.15em;text-transform:uppercase;color:#706a62;margin-top:8px}
+.project-arrow{font-size:22px;color:#9c958a}
+.project-desc{color:#7e786f;font-size:13px;max-width:430px;margin:12px 0 0;grid-column:1/-1}
+.subgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:70px}
+.mini{border-top:1px solid var(--line);padding-top:16px}.mini img{width:100%;display:block;aspect-ratio:1.2;object-fit:cover;filter:grayscale(.25);transition:filter .4s,transform .5s}.mini:hover img{filter:grayscale(0);transform:scale(1.02)}.mini figcaption{font:10px monospace;letter-spacing:.1em;text-transform:uppercase;color:#817a70;padding-top:10px}
+.capabilities{display:grid;grid-template-columns:1fr 2fr;gap:8vw}.cap-list{border-top:1px solid var(--line)}.cap{display:grid;grid-template-columns:50px 1fr auto;gap:18px;align-items:center;padding:23px 0;border-bottom:1px solid var(--line);font-size:17px}.cap span:first-child{font:9px monospace;color:#6f6960}.cap small{font:10px monospace;letter-spacing:.1em;color:#625e56;text-transform:uppercase}.cap b{font-weight:450}
+.statement{min-height:80vh;display:grid;place-items:center;text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.statement:before{content:"";position:absolute;width:65vw;aspect-ratio:1;border-radius:50%;border:1px solid #d7cfc218;box-shadow:0 0 100px #d7cfc208}
+.statement-inner{position:relative;z-index:1}.statement p{font:400 clamp(44px,7vw,105px)/.9 Georgia,serif;letter-spacing:-.07em;max-width:1000px;margin:0}.statement span{display:block;margin-top:32px;font:10px monospace;letter-spacing:.2em;text-transform:uppercase;color:#746e65}
+.contact{padding:100px 0 40px;border-top:1px solid var(--line)}.contact h2{font:400 clamp(54px,9vw,130px)/.82 Georgia,serif;letter-spacing:-.07em;margin:0 0 45px}.contact-row{display:flex;justify-content:space-between;gap:30px;align-items:end}.contact-row p{color:#817b72;max-width:360px}.contact-links{display:flex;gap:24px;flex-wrap:wrap;font:10px monospace;letter-spacing:.13em;text-transform:uppercase}.contact-links a{border-bottom:1px solid #4b4741;padding-bottom:7px}.footer{padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#5f5a53;font:9px monospace;letter-spacing:.13em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:800px){.subgrid[style]{grid-template-columns:repeat(2,1fr)!important}.nav{height:68px}.navlinks{gap:14px}.navlinks a:nth-child(1){display:none}.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0 90px}.hero h1{font-size:clamp(64px,18vw,105px)}.hero-art{min-height:420px}.form{width:min(58vw,290px)}.orbit{width:76vw}.hero-note{right:3%}.section{padding:90px 0}.section-head{display:block}.section-head p{margin-top:20px}.project-grid{grid-template-columns:1fr;gap:65px}.project:nth-child(even){margin-top:0}.subgrid{margin-top:50px}.capabilities{grid-template-columns:1fr;gap:40px}.statement{min-height:65vh}.contact-row{display:block}.contact-links{margin-top:35px}.footer{gap:20px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.project-media:after{display:none}.project-media img,.mini img{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="nav">
+<a class="mark" href="#">Salah Iddine BOUDDAT</a>
+<nav class="navlinks"><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="hero-copy reveal">
+<div class="kicker">Independent digital studio · 2026</div>
+<h1>I make digital<br><em>things</em> with presence.</h1>
+<p>Web experiences, visual identities and intelligent systems — designed with restraint, built with intent.</p>
+<div class="hero-meta"><span>Web</span><span>Identity</span><span>AI / Automation</span></div>
+</div>
+<div class="hero-art reveal"><div class="orbit"></div><div class="light"></div><div class="form"></div><div class="silhouette"></div><div class="hero-note">Selected work / 01—14</div></div>
+</section>
+
+<section id="work" class="section">
+<div class="section-head reveal"><div><div class="section-index">01 / Selected work</div><h2>A quiet collection<br>of digital experiments.</h2></div><p>Projects from brand identity, editorial and music artwork to e-commerce, web and AI automation.</p></div>
+<div class="project-grid">
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-atlas-noir.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-atlas-noir.webp" alt="ATLAS NOIR"></a><div class="project-info"><div><div class="project-name">ATLAS NOIR</div><div class="project-type">Luxury fragrance · Identity</div></div><span class="project-arrow">↗</span><p class="project-desc">Packaging, product art direction and a dark editorial world built around material, scent and atmosphere.</p></div></article>
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-dar-sol.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-dar-sol.webp" alt="DAR SOL"></a><div class="project-info"><div><div class="project-name">DAR SOL</div><div class="project-type">Hospitality · Identity</div></div><span class="project-arrow">↗</span><p class="project-desc">A warm hospitality identity shaped around Moroccan texture, calm rhythm and a sense of place.</p></div></article>
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/flowos.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/flowos.webp" alt="FLOWOS"></a><div class="project-info"><div><div class="project-name">FLOWOS</div><div class="project-type">AI operations · SaaS</div></div><span class="project-arrow">↗</span><p class="project-desc">An AI operations workspace concept turning automation, data and business workflows into one visual system.</p></div></article>
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-atlas-studio.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-atlas-studio.webp" alt="ATLAS Creative Studio"></a><div class="project-info"><div><div class="project-name">ATLAS Creative Studio</div><div class="project-type">Brand system · Direction</div></div><span class="project-arrow">↗</span><p class="project-desc">A restrained visual system exploring typography, identity and a contemporary creative-studio language.</p></div></article>
+</div>
+<div class="subgrid reveal">
+<figure class="mini"><a href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-salah.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/brand-salah.webp" alt="Salah Bouddat"></a><figcaption>Personal digital studio / brand system</figcaption></figure>
+<figure class="mini"><a href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/atlas-noir.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/atlas-noir.webp" alt="Atlas Noir"></a><figcaption>Selected visual / fragrance direction</figcaption></figure>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head reveal"><div><div class="section-index">02 / Digital experiences</div><h2>Interfaces that feel<br>like places.</h2></div><p>Two web concepts from the original portfolio, kept as part of the same body of work.</p></div>
+<div class="project-grid">
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/atlas-noir.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/atlas-noir.webp" alt="Atlas Parfums"></a><div class="project-info"><div><div class="project-name">Atlas Parfums</div><div class="project-type">React · Vite · E-commerce</div></div><span class="project-arrow">↗</span><p class="project-desc">Perfume storefront prototype with product browsing, filters, sorting and cart interaction.</p></div></article>
+<article class="project reveal"><a class="project-media" href="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/dar-sol.webp" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/dar-sol.webp" alt="Dar Nova Store"></a><div class="project-info"><div><div class="project-name">Dar Nova Store</div><div class="project-type">Next.js · Tailwind · Supabase</div></div><span class="project-arrow">↗</span><p class="project-desc">Moroccan e-commerce starter with storefront, cart, cash-on-delivery flow and product administration.</p></div></article>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head reveal"><div><div class="section-index">03 / Archive</div><h2>Other pieces,<br>same language.</h2></div><p>Selected advertising, editorial and music artwork from the original collection.</p></div>
+<div class="subgrid reveal" style="grid-template-columns:repeat(4,1fr);gap:14px">
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/0.webp" alt="AI lead response & booking"><figcaption>01 · AI lead response & booking</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/4.webp" alt="The Gravity of a Man"><figcaption>05 · The Gravity of a Man</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/8.webp" alt="NOEXP Production"><figcaption>09 · NOEXP Production</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/11.webp" alt="Space"><figcaption>12 · Space</figcaption></figure>
+</div>
+<div class="subgrid reveal" style="grid-template-columns:repeat(5,1fr);gap:12px">
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/1.webp" alt="Connected business systems"><figcaption>02 · Systems</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/2.webp" alt="Lead capture"><figcaption>03 · Lead capture</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/3.webp" alt="AI receptionist"><figcaption>04 · AI receptionist</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/5.webp" alt="The Day You Stop Waiting"><figcaption>06 · Editorial</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/6.webp" alt="The Room Without Windows"><figcaption>07 · Editorial</figcaption></figure>
+</div>
+<div class="subgrid reveal" style="grid-template-columns:repeat(5,1fr);gap:12px">
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/7.webp" alt="The Last Message"><figcaption>08 · Editorial</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/9.webp" alt="Débit Overload"><figcaption>10 · Music</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/10.webp" alt="Venus"><figcaption>11 · Music</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/12.webp" alt="Get Lucky Tonight 01"><figcaption>13 · Music</figcaption></figure>
+<figure class="mini"><img src="https://raw.githubusercontent.com/mehdibendadda9-pixel/salah-portfolio/cade5f38bca2f14466e71b34c3335d4553824574/work/13.webp" alt="Get Lucky Tonight 02"><figcaption>14 · Music</figcaption></figure>
+</div>
+</section>
+
+<section id="capabilities" class="section">
+<div class="capabilities">
+<div class="reveal"><div class="section-index">04 / Capabilities</div><h2>Less noise.<br>More intent.</h2></div>
+<div class="cap-list reveal">
+<div class="cap"><span>01</span><b>Web design & development</b><small>Web</small></div>
+<div class="cap"><span>02</span><b>Brand identity & art direction</b><small>Identity</small></div>
+<div class="cap"><span>03</span><b>AI systems & automation</b><small>AI / n8n</small></div>
+<div class="cap"><span>04</span><b>E-commerce experiences</b><small>Commerce</small></div>
+</div>
+</div>
+</section>
+
+<section class="statement">
+<div class="statement-inner reveal"><p>Good digital work should be felt before it is explained.</p><span>Design · Technology · Restraint</span></div>
+</section>
+
+<section id="contact" class="contact">
+<div class="section-index">05 / Contact</div>
+<h2>Let's make<br>something <em>quietly</em> unforgettable.</h2>
+<div class="contact-row"><p>Available for selected freelance collaborations, websites, identities and intelligent digital systems.</p><div class="contact-links"><a href="mailto:salahbouddat1000@gmail.com">Email</a><a href="https://wa.me/212656151746" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://github.com/mehdibendadda9-pixel" target="_blank" rel="noreferrer">GitHub</a></div></div>
+</section>
+<footer class="footer"><span>© 2026 Salah Iddine BOUDDAT</span><span>Built with intention.</span></footer>
+</main>
+</div>
+<script>
+const els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach((e,i)=>{e.style.transitionDelay=Math.min(i*.045,.35)+'s';io.observe(e)})}else els.forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>
